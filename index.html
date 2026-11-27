@@ -82,9 +82,9 @@ table.cmd input{width:34px}
     <legend>Datos de la cédula</legend>
     <div class="campos">
       <label>Tipo de cédula<select id="tipo">
-        <option value="adulto">esqueleto adulto</option>
-        <option value="infante">esqueleto subadulto</option>
-        <option value="perinatal">esqueleto perinatal</option>
+        <option value="adulto">esqueleto de persona adulta</option>
+        <option value="infante">esqueleto de persona subadulta</option>
+        <option value="perinatal">esqueleto de persona perinatal</option>
         <option value="mezclado">huesos sin individualización</option></select></label>
       <label>Proyecto / operación<input type="text" data-campo="proyecto"></label>
       <label>Temporada / fecha<input type="text" data-campo="temporada"></label>
@@ -134,7 +134,7 @@ table.cmd input{width:34px}
 const MAPA={"adulto":{"r":0,"dientes":{"11":[541,288],"12":[521,288],"13":[500,289],"14":[477,288],"15":[451,288],"16":[421,288],"17":[388,288],"18":[355,288],"21":[560,288],"22":[580,288],"23":[601,289],"24":[624,288],"25":[650,288],"26":[680,288],"27":[713,288],"28":[745,288],"31":[560,317],"32":[580,317],"33":[601,315],"34":[624,317],"35":[650,317],"36":[680,317],"37":[713,317],"38":[745,317],"41":[541,317],"42":[521,317],"43":[500,315],"44":[477,317],"45":[451,317],"46":[421,317],"47":[388,317],"48":[355,317]}},"infante":{"r":0,"dientes":{"11":[717,286],"12":[701,286],"13":[683,287],"14":[664,286],"15":[642,286],"16":[617,286],"17":[590,286],"18":[563,286],"21":[733,286],"22":[749,286],"23":[766,287],"24":[786,286],"25":[808,286],"26":[832,286],"27":[860,286],"28":[887,286],"31":[733,309],"32":[749,309],"33":[766,308],"34":[786,309],"35":[808,309],"36":[832,309],"37":[860,309],"38":[887,309],"41":[717,309],"42":[701,309],"43":[683,308],"44":[664,309],"45":[642,309],"46":[617,309],"47":[590,309],"48":[563,309],"51":[717,341],"52":[701,341],"53":[683,342],"54":[664,341],"55":[645,341],"61":[733,341],"62":[749,341],"63":[766,342],"64":[786,341],"65":[805,341],"71":[733,363],"72":[749,363],"73":[766,362],"74":[786,363],"75":[805,363],"81":[717,363],"82":[701,363],"83":[683,362],"84":[664,363],"85":[645,363]}},"perinatal":{"r":0,"dientes":{"55":[847,1246],"54":[890,1246],"53":[933,1249],"52":[972,1246],"51":[1008,1246],"61":[1044,1246],"62":[1079,1246],"63":[1119,1249],"64":[1162,1246],"65":[1205,1246],"85":[847,1295],"84":[890,1295],"83":[933,1294],"82":[972,1295],"81":[1008,1295],"71":[1044,1295],"72":[1079,1295],"73":[1119,1294],"74":[1162,1295],"75":[1205,1295]},"conteos":{"cervicales arcos der":[968,2500],"cervicales cuerpos":[1069,2500],"cervicales arcos izq":[1170,2500],"torácicas arcos der":[968,2542],"torácicas cuerpos":[1069,2541],"torácicas arcos izq":[1170,2541],"lumbares arcos der":[968,2583],"lumbares cuerpos":[1069,2583],"lumbares arcos izq":[1170,2583],"sacro alas der":[870,2714],"sacro arcos der":[950,2714],"sacro cuerpos":[1040,2714],"sacro arcos izq":[1131,2714],"sacro alas izq":[1212,2714],"costillas der":[1026,2815],"costillas izq":[1105,2815]}}};
 const VERSION='6'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
 const ARCHIVO=Object.fromEntries(['adulto','infante','perinatal','mezclado'].map(k=>[k,`${k}.png?v=${VERSION}`]));
-const TITULO={adulto:'ESQUELETO ADULTO',infante:'ESQUELETO SUBADULTO',perinatal:'ESQUELETO PERINATAL',mezclado:'HUESOS SIN INDIVIDUALIZACIÓN'};
+const TITULO={adulto:'ESQUELETO DE PERSONA ADULTA',infante:'ESQUELETO DE PERSONA SUBADULTA',perinatal:'ESQUELETO DE PERSONA PERINATAL',mezclado:'HUESOS SIN INDIVIDUALIZACIÓN'};
 const NOMBRE_ARCHIVO={adulto:'adulto',infante:'subadulto',perinatal:'perinatal',mezclado:'sin_individualizacion'};
 // créditos al pie de cada cédula: [x centro, y de la 1.ª línea, tamaño de letra] (px de la plantilla) y texto del dibujo
 // créditos en vertical, del lado derecho: [x de la 1.ª línea, y del centro, tamaño de letra] por hoja (px de la plantilla)
