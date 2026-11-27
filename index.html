@@ -44,6 +44,7 @@ button.pri{background:var(--accent);border-color:var(--accent);color:var(--accen
 .sw{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:16px;border:1px solid #000;background:#fff;color:#000;font:700 11px/1 system-ui,sans-serif}
 .lienzo{position:relative;border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}
 .lienzo canvas{display:block;width:100%;height:auto}
+#editor{position:absolute;z-index:3;font:600 15px system-ui,sans-serif;color:#1a3d8f;border:2px solid #1a3d8f;border-radius:4px;padding:2px 4px;background:#fffef5;box-shadow:0 2px 8px rgba(0,0,0,.25);resize:none}
 .lienzo canvas.capa{position:absolute;inset:0;mix-blend-mode:multiply;touch-action:none;cursor:crosshair}
 .muted{color:var(--muted)}
 .ayuda{font-size:12px;color:var(--muted);margin:0 0 6px}
@@ -136,8 +137,11 @@ table.cmd input{width:34px}
 <script>
 "use strict";
 const MAPA={"adulto":{"r":0,"dientes":{"11":[541,288],"12":[521,288],"13":[500,289],"14":[477,288],"15":[451,288],"16":[421,288],"17":[388,288],"18":[355,288],"21":[560,288],"22":[580,288],"23":[601,289],"24":[624,288],"25":[650,288],"26":[680,288],"27":[713,288],"28":[745,288],"31":[560,317],"32":[580,317],"33":[601,315],"34":[624,317],"35":[650,317],"36":[680,317],"37":[713,317],"38":[745,317],"41":[541,317],"42":[521,317],"43":[500,315],"44":[477,317],"45":[451,317],"46":[421,317],"47":[388,317],"48":[355,317]}},"infante":{"r":0,"dientes":{"11":[717,286],"12":[701,286],"13":[683,287],"14":[664,286],"15":[642,286],"16":[617,286],"17":[590,286],"18":[563,286],"21":[733,286],"22":[749,286],"23":[766,287],"24":[786,286],"25":[808,286],"26":[832,286],"27":[860,286],"28":[887,286],"31":[733,309],"32":[749,309],"33":[766,308],"34":[786,309],"35":[808,309],"36":[832,309],"37":[860,309],"38":[887,309],"41":[717,309],"42":[701,309],"43":[683,308],"44":[664,309],"45":[642,309],"46":[617,309],"47":[590,309],"48":[563,309],"51":[717,341],"52":[701,341],"53":[683,342],"54":[664,341],"55":[645,341],"61":[733,341],"62":[749,341],"63":[766,342],"64":[786,341],"65":[805,341],"71":[733,363],"72":[749,363],"73":[766,362],"74":[786,363],"75":[805,363],"81":[717,363],"82":[701,363],"83":[683,362],"84":[664,363],"85":[645,363]}},"perinatal":{"r":0,"dientes":{"55":[847,1246],"54":[890,1246],"53":[933,1249],"52":[972,1246],"51":[1008,1246],"61":[1044,1246],"62":[1079,1246],"63":[1119,1249],"64":[1162,1246],"65":[1205,1246],"85":[847,1295],"84":[890,1295],"83":[933,1294],"82":[972,1295],"81":[1008,1295],"71":[1044,1295],"72":[1079,1295],"73":[1119,1294],"74":[1162,1295],"75":[1205,1295]},"conteos":{"cervicales arcos der":[968,2500],"cervicales cuerpos":[1069,2500],"cervicales arcos izq":[1170,2500],"torácicas arcos der":[968,2542],"torácicas cuerpos":[1069,2541],"torácicas arcos izq":[1170,2541],"lumbares arcos der":[968,2583],"lumbares cuerpos":[1069,2583],"lumbares arcos izq":[1170,2583],"sacro alas der":[870,2714],"sacro arcos der":[950,2714],"sacro cuerpos":[1040,2714],"sacro arcos izq":[1131,2714],"sacro alas izq":[1212,2714],"costillas der":[1026,2815],"costillas izq":[1105,2815]}}};
-const VERSION='7'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
-const archivo=k=>`${k}${LANG==='fr'?'_fr':''}.png?v=${VERSION}`; // plantillas en francés: *_fr.png
+const VERSION='8'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
+// fichas vacías: mismo nombre que en el menú de la app
+const PLANTILLA={es:{adulto:'esqueleto_persona_adulta',infante:'esqueleto_persona_subadulta',perinatal:'esqueleto_persona_perinatal',mezclado:'huesos_sin_individualizacion'},
+  fr:{adulto:'squelette_personne_adulte',infante:'squelette_personne_immature',perinatal:'squelette_personne_perinatale',mezclado:'ossements_non_individualises'}};
+const archivo=(k,l=LANG)=>`${PLANTILLA[l][k]}.png?v=${VERSION}`;
 // créditos al pie de cada cédula: [x centro, y de la 1.ª línea, tamaño de letra] (px de la plantilla) y texto del dibujo
 // créditos en vertical, del lado derecho: [x de la 1.ª línea, y del centro, tamaño de letra] por hoja (px de la plantilla)
 const CREDITO={adulto:[[1236,824,13]],infante:[[1236,825,13]],perinatal:[[2070,1462,21]],mezclado:[[1186,1150,12],[1186,2870,12]]};
@@ -182,6 +186,7 @@ const TXT={
   g_cervicales:'cervicales', 'g_torácicas':'torácicas', g_lumbares:'lumbares', g_sacro:'sacro', costillas:'costillas',
   cmTit:'Dientes: número de piezas', cmAyuda:'Cuántos dientes de cada tipo hay en el conjunto. Fila de arriba = superiores; fila de abajo = inferiores. Se escriben en las casillas «n.º» de la cédula.',
   // avisos
+  cmClic:'Carpo, tarso, MTC, MTT, falanges, vértebras, NMI, distribución, porciones en conexión y observaciones: haz clic directamente en el guion, la casilla o el campo de la cédula y escribe (Enter para guardar, Esc para cancelar). Un clic en una casilla de distribución la marca o desmarca.',
   t_casillaCM:'Esa casilla se llena con los números del panel de la derecha.', t_casilla:'Esa casilla se llena desde el panel de la derecha.',
   t_contorno:'Haz clic dentro del contorno de un hueso.', t_nadaDeshacer:'No hay nada que deshacer.', q_limpiar:'¿Borrar todo lo pintado en esta cédula?',
   t_entero:'Escribe un número entero.', t_descargada:'Imagen descargada.',
@@ -220,6 +225,7 @@ const TXT={
   alasDer:'ailes D', arcosDer:'arcs D', cuerpos:'corps', arcosIzq:'arcs G', alasIzq:'ailes G',
   g_cervicales:'cervicales', 'g_torácicas':'thoraciques', g_lumbares:'lombaires', g_sacro:'sacrum', costillas:'côtes',
   cmTit:'Dents : nombre de pièces', cmAyuda:'Combien de dents de chaque type compte l’ensemble. Ligne du haut = supérieures ; ligne du bas = inférieures. Les nombres s’inscrivent dans les cases « n° » de la fiche.',
+  cmClic:'Carpe, tarse, MTC, MTT, phalanges, vertèbres, NMI, répartition, portions en connexion et observations : cliquez directement sur le tiret, la case ou le champ de la fiche et tapez (Entrée pour valider, Échap pour annuler). Un clic sur une case de répartition la coche ou la décoche.',
   t_casillaCM:'Cette case se remplit avec les nombres du panneau de droite.', t_casilla:'Cette case se remplit depuis le panneau de droite.',
   t_contorno:'Cliquez à l’intérieur du contour d’un os.', t_nadaDeshacer:'Rien à annuler.', q_limpiar:'Effacer tout ce qui a été colorié sur cette fiche ?',
   t_entero:'Saisissez un nombre entier.', t_descargada:'Image téléchargée.',
@@ -280,6 +286,54 @@ function linea(cx, txt, x, y, ancho, tam, negrita){
   let t=String(txt); if(cx.measureText(t).width>ancho){ while(t.length>1 && cx.measureText(t+'…').width>ancho) t=t.slice(0,-1); t+='…'; }
   cx.fillText(t,x,y); return cx.measureText(t).width;
 }
+/* ---------- ossements non individualisés: lo que se llena con un clic sobre la ficha ---------- */
+const ZONAS_CM={"es":{"num":[["g1",658.0,1919],["g2",1093.0,1917],["g3",844.0,1921],["g4",908.0,1920],["g5",139.0,1945],["g6",248.0,1946],["g7",357.5,1945],["g8",466.0,1943],["g9",466.0,1979],["g10",140.0,1981],["g11",248.0,1997],["g12",357.0,1993],["g13",842.0,1996],["g14",909.0,1994],["g15",1095.5,1999],["g16",139.0,2010],["g17",466.0,2009],["g18",656.0,2001],["g19",139.0,2047],["g20",248.0,2043],["g21",357.5,2042],["g22",466.0,2045],["g23",841.0,2047],["g24",910.0,2044],["g25",248.0,2064],["g26",357.0,2062],["g27",658.0,2086],["g28",839.0,2088],["g29",912.0,2086],["g30",1093.0,2083],["g31",327.0,2239],["g32",375.0,2239],["g33",422.0,2239],["g34",478.0,2239],["g35",525.0,2239],["g36",618.0,2236],["g37",684.0,2236],["g38",754.0,2236],["g39",795.0,2236],["g40",867.0,2236],["g41",889.0,2236],["g42",963.0,2236],["g43",1003.0,2236],["g44",1075.0,2236],["g45",1138.0,2236],["g46",92.0,2241],["g47",140.0,2241],["g48",195.0,2241],["g49",243.0,2241],["g50",290.0,2241],["ph1",373.0,2331],["ph2",451.5,2331],["ph3",938.5,2322],["ph4",1017.0,2322],["ph5",953.5,2357],["ph6",1032.0,2357],["ph7",388.0,2366],["ph8",466.0,2366],["ph9",960.0,2396],["ph10",1038.5,2396],["ph11",394.5,2405],["ph12",473.0,2405],["ph13",902.5,2432],["ph14",981.0,2432],["v1",260,1268],["v2",260,1305],["v3",260,1340],["v4",260,1377],["v5",260,1414],["v6",260,1454],["v7",260,1490],["v8",260,1529]],"chk":[["d1",432,2490,453,2503],["d2",636,2490,657,2503],["d3",432,2516,453,2529],["d4",636,2516,657,2529],["d5",432,2542,453,2555],["d6",636,2542,657,2555],["d7",432,2582,453,2595],["d8",636,2582,657,2595],["d9",432,2608,453,2621],["d10",636,2608,657,2621],["d11",432,2634,453,2647],["d12",636,2634,657,2647],["d13",432,2679,453,2692],["d14",636,2679,657,2692],["d15",432,2705,453,2718],["d16",636,2705,657,2718],["d17",432,2731,453,2744],["d18",636,2731,657,2744],["d19",432,2784,453,2797],["d20",636,2784,657,2797],["d21",432,2810,453,2823],["d22",636,2810,657,2823],["d23",432,2836,453,2849],["d24",636,2836,657,2849],["d25",432,2889,453,2902],["d26",636,2889,657,2902],["d27",432,2915,453,2928],["d28",636,2915,657,2928],["d29",432,2941,453,2954],["d30",636,2941,657,2954]]},"fr":{"num":[["g1",658.0,1919],["g2",1093.0,1917],["g3",844.0,1921],["g4",908.0,1920],["g5",139.0,1945],["g6",248.0,1946],["g7",357.5,1945],["g8",466.0,1943],["g9",466.0,1979],["g10",140.0,1981],["g11",248.0,1997],["g12",357.0,1993],["g13",842.0,1996],["g14",909.0,1994],["g15",1095.5,1999],["g16",139.0,2010],["g17",466.0,2009],["g18",656.0,2001],["g19",139.0,2047],["g20",248.0,2043],["g21",357.5,2042],["g22",466.0,2045],["g23",841.0,2047],["g24",910.0,2044],["g25",248.0,2064],["g26",357.0,2062],["g27",658.0,2086],["g28",839.0,2088],["g29",912.0,2086],["g30",1093.0,2083],["g31",327.0,2239],["g32",375.0,2239],["g33",422.0,2239],["g34",478.0,2239],["g35",525.0,2239],["g36",618.0,2236],["g37",684.0,2236],["g38",754.0,2236],["g39",795.0,2236],["g40",867.0,2236],["g41",889.0,2236],["g42",963.0,2236],["g43",1003.0,2236],["g44",1075.0,2236],["g45",1138.0,2236],["g46",92.0,2241],["g47",140.0,2241],["g48",195.0,2241],["g49",243.0,2241],["g50",290.0,2241],["ph1",385.5,2330],["ph2",469.5,2330],["ph3",950.5,2321],["ph4",1034.5,2321],["ph5",966.5,2356],["ph6",1050.5,2356],["ph7",401.5,2365],["ph8",485.5,2365],["ph9",971.5,2396],["ph10",1055.5,2396],["ph11",406.5,2405],["ph12",490.5,2405],["ph13",896.5,2432],["ph14",980.5,2432],["v1",260,1268],["v2",260,1305],["v3",260,1340],["v4",260,1377],["v5",260,1414],["v6",260,1454],["v7",260,1490],["v8",260,1529]],"chk":[["d1",432,2490,453,2503],["d2",636,2490,657,2503],["d3",432,2516,453,2529],["d4",636,2516,657,2529],["d5",432,2542,453,2555],["d6",636,2542,657,2555],["d7",432,2582,453,2595],["d8",636,2582,657,2595],["d9",432,2608,453,2621],["d10",636,2608,657,2621],["d11",432,2634,453,2647],["d12",636,2634,657,2647],["d13",432,2679,453,2692],["d14",636,2679,657,2692],["d15",432,2705,453,2718],["d16",636,2705,657,2718],["d17",432,2731,453,2744],["d18",636,2731,657,2744],["d19",432,2784,453,2797],["d20",636,2784,657,2797],["d21",432,2810,453,2823],["d22",636,2810,657,2823],["d23",432,2836,453,2849],["d24",636,2836,657,2849],["d25",432,2889,453,2902],["d26",636,2889,657,2902],["d27",432,2915,453,2928],["d28",636,2915,657,2928],["d29",432,2941,453,2954],["d30",636,2941,657,2954]]}};
+// campos de texto (px de la plantilla): [id, x0, y0, x1, y1, x del texto, línea base, ancho, líneas]
+const TXT_CM=[['nmi',60,755,305,815,160,801,140,1],['det',60,848,305,1150,75,925,225,10],
+  ...[3051,3097,3135,3174,3212,3251].map((yc,i)=>[`c${i+1}`,88,yc-18,1180,yc+18,320,yc+7,850,1]),['obs',232,3299,1167,3441,244,3324,910,5]];
+const AZUL='#1a3d8f';
+function lineasTexto(cx, s, w){ const out=[]; for(const par of String(s).split('\n')){ let l=''; for(const p of par.split(' ')){ const n=l?l+' '+p:p; if(cx.measureText(n).width>w && l){ out.push(l); l=p; } else l=n; } out.push(l); } return out; }
+function dibujarFichaCM(cx){
+  const Z=ZONAS_CM[LANG], v=id=>{ const x=E.cm['f_'+id]; return x==null||x===''?null:String(x); };
+  cx.save(); cx.fillStyle=AZUL; cx.strokeStyle=AZUL;
+  cx.textAlign='center'; cx.textBaseline='alphabetic'; cx.font='bold 17px system-ui, sans-serif';
+  for(const [id,x,y] of Z.num){ const s=v(id); if(s) cx.fillText(s, x, id[0]==='v'?y:y-3); }
+  for(const [id,x0,y0,x1,y1] of Z.chk){ if(!v(id)) continue; cx.lineWidth=3; cx.lineCap=cx.lineJoin='round'; cx.beginPath(); cx.moveTo(x0+3,y0+6); cx.lineTo(x0+9,y1+1); cx.lineTo(x1+4,y0-6); cx.stroke(); }
+  cx.textAlign='left';
+  for(const [id,,,,,x,yb,w,n] of TXT_CM){ const s=v(id); if(!s) continue;
+    cx.font=id==='nmi'?'bold 26px system-ui, sans-serif':'bold 16px system-ui, sans-serif';
+    let ls=lineasTexto(cx, s, w); if(ls.length>n){ ls=ls.slice(0,n); ls[n-1]+=' …'; }
+    ls.forEach((l,k)=>linea(cx, l, x, yb+k*21, w, id==='nmi'?26:16, true)); }
+  cx.restore();
+}
+function zonaCM(x,y){
+  const Z=ZONAS_CM[LANG], k=Math.max(1, 12/((($('#cCapa').clientWidth||L.W)/L.W)*14)); // en pantallas chicas, zona de clic más grande
+  let mejor=null, dm=1e9;
+  for(const [id,cx0,cy] of Z.num){ const yc=id[0]==='v'?cy-8:cy-10, dx=Math.abs(x-cx0), dy=Math.abs(y-yc);
+    if(dx<=(id[0]==='p'?18:14)*k && dy<=16*k){ const dd=dx*dx+dy*dy; if(dd<dm){ dm=dd; mejor={id, tipo:'num', x:cx0, y:id[0]==='v'?cy-18:cy-22}; } } }
+  if(mejor) return mejor;
+  for(const [id,x0,y0,x1,y1] of Z.chk){ if(x>=x0-6 && x<=x0+170 && y>=y0-6 && y<=y1+6) return {id, tipo:'chk'}; }
+  for(const [id,x0,y0,x1,y1] of TXT_CM){ if(x>=x0 && x<=x1 && y>=y0 && y<=y1) return {id, tipo:'txt', x0,y0,x1,y1}; }
+  return null;
+}
+let _finEditor=null;
+function editarCM(z){
+  if(_finEditor) _finEditor(true);
+  const capa=$('#cCapa'), s=capa.clientWidth/L.W, multi=z.id==='det'||z.id==='obs';
+  const el=document.createElement(multi?'textarea':'input'); el.id='editor'; el.value=E.cm['f_'+z.id]??'';
+  if(z.tipo==='num'){ el.inputMode='numeric'; el.style.width='58px'; el.style.left=Math.max(0,z.x*s-29)+'px'; el.style.top=Math.max(0,z.y*s-8)+'px'; el.style.textAlign='center'; }
+  else { el.style.left=z.x0*s+'px'; el.style.top=z.y0*s+'px'; el.style.width=Math.max(220,(z.x1-z.x0)*s)+'px'; if(multi) el.style.height=Math.max(90,(z.y1-z.y0)*s)+'px'; }
+  let hecho=false;
+  const fin=guardar=>{ if(hecho) return; hecho=true;
+    if(guardar){ const val=el.value.trim();
+      if(z.tipo==='num' && val!=='' && !/^\d+$/.test(val)){ toast(t('t_entero')); hecho=false; el.focus(); return; }
+      if(val==='') delete E.cm['f_'+z.id]; else E.cm['f_'+z.id]=val; redibujarBase(); programarGuardado(); }
+    _finEditor=null; if(el.isConnected) el.remove(); };
+  _finEditor=fin;
+  el.onkeydown=e=>{ if(e.key==='Escape'){ e.preventDefault(); fin(false); } else if(e.key==='Enter' && !(multi && e.shiftKey)){ e.preventDefault(); fin(true); } };
+  el.onblur=()=>fin(true);
+  $('#lienzo').appendChild(el); el.focus(); el.select?.();
+}
 function dibujarEncabezado(cx, tipo, W, H){
   const c=E.campos, u=W/1274;
   cx.save(); cx.fillStyle='#000'; cx.textBaseline='alphabetic';
@@ -287,6 +341,7 @@ function dibujarEncabezado(cx, tipo, W, H){
     cx.save(); cx.fillStyle='#1a3d8f'; cx.textAlign='center'; cx.textBaseline='middle'; cx.font='bold 16px system-ui, sans-serif';
     CM_FDI_SUP.forEach((d,j)=>{ const n=E.cm['diente '+d]; if(n!=null&&n!=='') cx.fillText(String(n), CM_DX[j], 642); });
     CM_FDI_INF.forEach((d,j)=>{ const n=E.cm['diente '+d]; if(n!=null&&n!=='') cx.fillText(String(n), CM_DX[j], 741); });
+    dibujarFichaCM(cx);
     cx.restore();
   }
   {
@@ -329,7 +384,11 @@ function redibujarBase(){ if(!L) return; const {bctx,img,W,H}=L; bctx.fillStyle=
 async function iniciarLienzo(tipo){
   const l0=L; if(l0){ E.capas[l0.tipo]={ c:await new Promise(r=>l0.capa.toBlob(r,'image/png')), p:await new Promise(r=>l0.pres.toBlob(r,'image/png')) }; }
   const base=$('#cBase'), capa=$('#cCapa');
-  let img; try{ img=await cargarImagen(archivo(tipo)); }catch(e){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p style="padding:20px">${esc(t('t_plantilla'))} ${esc(archivo(tipo))}.</p>`); return; }
+  $('#lienzo').querySelectorAll('.errPlantilla').forEach(e=>e.remove());
+  let img; try{ img=await cargarImagen(archivo(tipo)); }
+  catch(e){ // si falta la plantilla en francés, se usa la de español
+    try{ img=await cargarImagen(archivo(tipo,'es')); }
+    catch(e2){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p class="errPlantilla" style="padding:20px">${esc(t('t_plantilla'))} ${esc(archivo(tipo))}.</p>`); return; } }
   const W=img.naturalWidth, H=img.naturalHeight;
   base.width=capa.width=W; base.height=capa.height=H;
   const bctx=base.getContext('2d'); const ctx=capa.getContext('2d', {willReadFrequently:true});
@@ -431,6 +490,9 @@ async function iniciarLienzo(tipo){
   const enCasilla=(x,y)=>protegidas.some(Rg=>x>=Rg.bx&&y>=Rg.by&&x<Rg.bx+Rg.bw&&y<Rg.by+Rg.bh && Rg.mask.getContext('2d').getImageData(Math.floor(x-Rg.bx),Math.floor(y-Rg.by),1,1).data[3]>0);
   capa.onpointerdown=e=>{
     const p=pt(e);
+    if(tipo==='mezclado'){ const z=zonaCM(p[0],p[1]); if(z){ e.preventDefault?.();
+      if(z.tipo==='chk'){ if(E.cm['f_'+z.id]) delete E.cm['f_'+z.id]; else E.cm['f_'+z.id]='1'; redibujarBase(); programarGuardado(); }
+      else zonaPendiente=z; return; } }
     if(enCasilla(p[0],p[1])){ toast(tipo==='mezclado'?t('t_casillaCM'):t('t_casilla')); return; }
     if($('#hContorno').checked){ R=region(p[0],p[1]); if(!R){ toast(t('t_contorno')); return; } }
     else R={bx:0,by:0,bw:W,bh:H,mask:null};
@@ -441,7 +503,9 @@ async function iniciarLienzo(tipo){
     if(herr==='rellenar' || herr==='vaciar'){ fctx.fillRect(R.bx,R.by,R.bw,R.bh); componer(); programarGuardado(); return; }
     dib=true; capa.setPointerCapture(e.pointerId); ult=p; segmento(p,p); componer();
   };
-  capa.onpointermove=e=>{ if(!dib) return; const p=pt(e); segmento(ult,p); ult=p; componer(); };
+  capa.onpointermove=e=>{ if(!dib){ if(tipo==='mezclado'){ const p=pt(e); capa.style.cursor=zonaCM(p[0],p[1])?'pointer':'crosshair'; } return; } const p=pt(e); segmento(ult,p); ult=p; componer(); };
+  let zonaPendiente=null;
+  capa.onclick=()=>{ const z=zonaPendiente; zonaPendiente=null; if(z) editarCM(z); };
   capa.onpointerup=capa.onpointercancel=()=>{ if(dib){ dib=false; if(!$('#hContorno').checked){ pintarDientes(); pintarConteos(); } programarGuardado(); } };
   $('#hDeshacer').onclick=()=>{ const s=pila.pop(); if(s){ ctx.putImageData(s.c,0,0); pctx.putImageData(s.p,0,0); programarGuardado(); } else toast(t('t_nadaDeshacer')); };
   $('#hLimpiar').onclick=()=>{ if(!confirm(t('q_limpiar'))) return; guardarPaso(); ctx.clearRect(0,0,W,H); pctx.clearRect(0,0,W,H); pintarDientes(); pintarConteos(); programarGuardado(); };
@@ -456,6 +520,7 @@ function panel(){
     const inp=d=>`<input inputmode="numeric" data-cm="diente ${d}" value="${esc(E.cm['diente '+d]??'')}" title="${esc(nombreDiente(d))}">`;
     p.innerHTML=`<h2>${esc(t('cmTit'))}</h2>
      <p class="ayuda">${esc(t('cmAyuda'))}</p>
+     <p class="ayuda"><b>${esc(t('cmClic'))}</b></p>
      <div style="overflow-x:auto"><table class="cont cmd"><tr>${CM_FDI_SUP.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr>
      <tr>${CM_FDI_SUP.map(d=>`<td>${inp(d)}</td>`).join('')}</tr><tr>${CM_FDI_INF.map(d=>`<td>${inp(d)}</td>`).join('')}</tr>
      <tr>${CM_FDI_INF.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr></table></div>
