@@ -6,9 +6,10 @@ ALCANCE DE ESTA LICENCIA
 La licencia MIT de abajo cubre únicamente el código de la aplicación
 (index.html) y el trabajo de digitalización de Alizé Lacoste Jeanson.
 
-Los dibujos de base de las cédulas (adulto.png, infante.png, perinatal.png,
-mezclado.png y sus versiones en francés *_fr.png) NO quedan bajo esta licencia. Sus derechos pertenecen a sus
-autores:
+Los dibujos de base de las cédulas (los archivos .png: esqueleto_persona_*,
+huesos_sin_individualizacion y sus versiones en francés squelette_personne_*,
+ossements_non_individualises) NO quedan bajo esta licencia. Sus derechos
+pertenecen a sus autores:
   - Esqueleto de persona adulta: a partir de T. S. Constandse-Westermann y
     C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.
   - Esqueleto de persona subadulta: a partir de T. S. Constandse-Westermann
@@ -20,8 +21,28 @@ autores:
 Se reproducen aquí con fines académicos y citando a sus autores. Para
 reutilizarlos fuera de esta aplicación, consulte a los autores.
 
-MIT License
------------
+PORTÉE DE CETTE LICENCE
+-----------------------
+La licence MIT ci-dessous couvre uniquement le code de l'application
+(index.html) et le travail de numérisation d'Alizé Lacoste Jeanson.
+
+Les dessins de base des fiches (les fichiers .png : esqueleto_persona_*,
+huesos_sin_individualizacion et leurs versions françaises squelette_personne_*,
+ossements_non_individualises) NE sont PAS couverts par cette licence. Leurs
+droits appartiennent à leurs auteurs :
+  - Squelette de personne adulte : d'après T. S. Constandse-Westermann et
+    C. Meiklejohn, modifié par M. Guillon, P. Sellier et P. Courtaud.
+  - Squelette de personne immature : d'après T. S. Constandse-Westermann
+    et C. Meiklejohn, modifié par P. Courtaud, H. Duday et M. Guillon.
+  - Squelette de personne périnatale : d'après T. S. Constandse-Westermann
+    et C. Meiklejohn, modifié par A. M. Tillier et H. Duday.
+  - Ossements non individualisés : fiche élaborée par P. Courtaud, d'après
+    D. Bonnissent.
+Ils sont reproduits ici à des fins académiques, en citant leurs auteurs. Pour
+les réutiliser en dehors de cette application, veuillez contacter les auteurs.
+
+MIT License (texto oficial en inglés / texte officiel en anglais)
+-----------------------------------------------------------------
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

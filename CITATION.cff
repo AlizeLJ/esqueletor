@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Si usas Esqueletor, por favor cítalo así. / Si vous utilisez Esqueletor, merci de le citer ainsi."
+type: software
+title: "Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette"
+version: "1.0"
+date-released: "2026-11-27"
+license: MIT
+authors:
+  - family-names: "Lacoste Jeanson"
+    given-names: "Alizé"
+    orcid: "https://orcid.org/0000-0002-2909-9505"
+abstract: >-
+  Aplicación web para llenar cédulas de conservación del esqueleto
+  (persona adulta, subadulta, perinatal y huesos sin individualización)
+  coloreando los huesos y las piezas dentales conservados. Funciona en el
+  navegador, sin instalación y sin enviar datos a ningún servidor; permite
+  descargar la cédula en PNG o imprimirla en tamaño carta. Disponible en
+  español y en francés.
+  /
+  Application web pour remplir des fiches de conservation du squelette
+  (personne adulte, immature, périnatale et ossements non individualisés)
+  en coloriant les os et les dents conservés. Elle fonctionne dans le
+  navigateur, sans installation et sans envoyer de données à un serveur ;
+  la fiche se télécharge en PNG ou s'imprime au format lettre. Disponible
+  en espagnol et en français.
+keywords:
+  - osteología
+  - bioarqueología
+  - antropología física
+  - conservación esquelética
+  - cédula de registro
+  - ostéologie
+  - bioarchéologie
+  - anthropologie biologique
+  - fiche de conservation
