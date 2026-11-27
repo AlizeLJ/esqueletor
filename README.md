@@ -22,7 +22,7 @@ Aplicación web para registrar qué huesos y piezas dentales se conservan, color
   - las porciones en conexión anatómica;
   - las observaciones.
 - La cédula se descarga en PNG, o se imprime o guarda en PDF en tamaño carta, con la leyenda y los créditos incluidos.
-- El borrador se guarda solo en tu navegador. **No se envía ningún dato a ningún servidor.**
+- El borrador se guarda solo en tu navegador. **Los datos de las cédulas no salen de tu navegador.** Solo se cuentan, de forma anónima y sin cookies ([GoatCounter](https://www.goatcounter.com)), las visitas y las descargas o impresiones (tipo de cédula e idioma), para saber cuánto se usa la app.
 
 ### Cómo usarlo
 
@@ -73,7 +73,7 @@ Application web pour enregistrer les os et les dents conservés, en les colorian
   - les portions en connexion anatomique ;
   - les observations.
 - La fiche se télécharge en PNG, ou s’imprime ou s’enregistre en PDF au format lettre, avec la légende et les crédits.
-- Le brouillon est enregistré uniquement dans votre navigateur. **Aucune donnée n’est envoyée à un serveur.**
+- Le brouillon est enregistré uniquement dans votre navigateur. **Les données des fiches ne quittent pas votre navigateur.** Seules les visites et les téléchargements ou impressions (type de fiche et langue) sont comptés, de façon anonyme et sans cookies ([GoatCounter](https://www.goatcounter.com)), pour savoir combien l’application est utilisée.
 
 ### Utilisation
 
