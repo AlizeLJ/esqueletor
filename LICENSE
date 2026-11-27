@@ -1,0 +1,41 @@
+Esqueletor
+Copyright (c) 2026 Alizé Lacoste Jeanson
+
+ALCANCE DE ESTA LICENCIA
+------------------------
+La licencia MIT de abajo cubre únicamente el código de la aplicación
+(index.html) y el trabajo de digitalización de Alizé Lacoste Jeanson.
+
+Los dibujos de base de las cédulas (adulto.png, infante.png, perinatal.png,
+mezclado.png y sus versiones en francés *_fr.png) NO quedan bajo esta licencia. Sus derechos pertenecen a sus
+autores:
+  - Esqueleto de persona adulta: a partir de T. S. Constandse-Westermann y
+    C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.
+  - Esqueleto de persona subadulta: a partir de T. S. Constandse-Westermann
+    y C. Meiklejohn, modificado por P. Courtaud, H. Duday y M. Guillon.
+  - Esqueleto de persona perinatal: a partir de T. S. Constandse-Westermann
+    y C. Meiklejohn, modificado por A. M. Tillier y H. Duday.
+  - Huesos sin individualización: ficha elaborada por P. Courtaud, a partir
+    de D. Bonnissent.
+Se reproducen aquí con fines académicos y citando a sus autores. Para
+reutilizarlos fuera de esta aplicación, consulte a los autores.
+
+MIT License
+-----------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
