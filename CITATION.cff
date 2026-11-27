@@ -5,6 +5,7 @@ title: "Esqueletor: cédulas digitales de conservación del esqueleto / fiches n
 version: "1.0"
 date-released: "2026-11-27"
 license: MIT
+doi: "10.5281/zenodo.24597222"
 authors:
   - family-names: "Lacoste Jeanson"
     given-names: "Alizé"

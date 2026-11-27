@@ -43,7 +43,7 @@ La digitalización y la aplicación son de Alizé Lacoste Jeanson ([ORCID 0000-0
 
 ### Cómo citar
 
-Lacoste Jeanson, A. (2026). *Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette* (versión 1.0) [aplicación web]. Zenodo. https://doi.org/XXXX
+Lacoste Jeanson, A. (2026). *Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette* (versión 1.0) [aplicación web]. Zenodo. https://doi.org/10.5281/zenodo.24597222
 
 El botón **«Cite this repository»** de GitHub, en la columna derecha, da la cita en otros formatos.
 
@@ -94,7 +94,7 @@ La numérisation et l’application sont d’Alizé Lacoste Jeanson ([ORCID 0000
 
 ### Comment citer
 
-Lacoste Jeanson, A. (2026). *Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette* (version 1.0) [application web]. Zenodo. https://doi.org/XXXX
+Lacoste Jeanson, A. (2026). *Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette* (version 1.0) [application web]. Zenodo. https://doi.org/10.5281/zenodo.24597222
 
 Le bouton **« Cite this repository »** de GitHub, dans la colonne de droite, donne la citation dans d’autres formats.
 
