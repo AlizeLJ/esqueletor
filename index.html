@@ -181,7 +181,7 @@ const TXT={
   dientes:'Dientes', ayudaDientes:'Elige el estado y haz clic en cada diente: la casilla de la cédula se llena con el código de la leyenda. I, C, P, M = permanentes; i, c, m = deciduos; número arriba (I¹) = superior, abajo (I₁) = inferior.',
   estadoAplicar:'estado a aplicar:', borrarEstado:'(borrar)', permanentes:'permanentes', deciduos:'deciduos', der:'← derecho', izq:'izquierdo →',
   leyDientes:'Leyenda de los dientes:', sinRegistrar:'sin registrar', sup:'sup', inf:'inf', lado_d:'der', lado_i:'izq',
-  conteosTit:'Vértebras, sacro y costillas', conteosAyuda:'Número de elementos presentes; se escriben en la tabla de la cédula.',
+  conteosTit:'Vértebras, sacro y costillas', conteosAyuda:'Número de elementos presentes. También puedes hacer clic directamente en la casilla de la tabla de la cédula y escribir (Enter para guardar, Esc para cancelar).',
   alasDer:'alas der.', arcosDer:'arcos der.', cuerpos:'cuerpos', arcosIzq:'arcos izq.', alasIzq:'alas izq.',
   g_cervicales:'cervicales', 'g_torácicas':'torácicas', g_lumbares:'lumbares', g_sacro:'sacro', costillas:'costillas',
   cmTit:'Dientes: número de piezas', cmAyuda:'Cuántos dientes de cada tipo hay en el conjunto. Fila de arriba = superiores; fila de abajo = inferiores. Se escriben en las casillas «n.º» de la cédula.',
@@ -221,7 +221,7 @@ const TXT={
   dientes:'Dents', ayudaDientes:'Choisissez l’état puis cliquez sur chaque dent : la case de la fiche se remplit avec le code de la légende. I, C, P, M = permanentes ; i, c, m = déciduales ; chiffre en haut (I¹) = supérieure, en bas (I₁) = inférieure.',
   estadoAplicar:'état à appliquer :', borrarEstado:'(effacer)', permanentes:'permanentes', deciduos:'déciduales', der:'← droite', izq:'gauche →',
   leyDientes:'Légende des dents :', sinRegistrar:'non renseignée', sup:'sup.', inf:'inf.', lado_d:'D', lado_i:'G',
-  conteosTit:'Vertèbres, sacrum et côtes', conteosAyuda:'Nombre d’éléments présents ; ils s’inscrivent dans le tableau de la fiche.',
+  conteosTit:'Vertèbres, sacrum et côtes', conteosAyuda:'Nombre d’éléments présents. Vous pouvez aussi cliquer directement sur la case du tableau de la fiche et taper (Entrée pour valider, Échap pour annuler).',
   alasDer:'ailes D', arcosDer:'arcs D', cuerpos:'corps', arcosIzq:'arcs G', alasIzq:'ailes G',
   g_cervicales:'cervicales', 'g_torácicas':'thoraciques', g_lumbares:'lombaires', g_sacro:'sacrum', costillas:'côtes',
   cmTit:'Dents : nombre de pièces', cmAyuda:'Combien de dents de chaque type compte l’ensemble. Ligne du haut = supérieures ; ligne du bas = inférieures. Les nombres s’inscrivent dans les cases « n° » de la fiche.',
@@ -320,14 +320,15 @@ let _finEditor=null;
 function editarCM(z){
   if(_finEditor) _finEditor(true);
   const capa=$('#cCapa'), s=capa.clientWidth/L.W, multi=z.id==='det'||z.id==='obs';
-  const el=document.createElement(multi?'textarea':'input'); el.id='editor'; el.value=E.cm['f_'+z.id]??'';
+  const leer=z.leer||(()=>E.cm['f_'+z.id]), escribir=z.escribir||(val=>{ if(val==='') delete E.cm['f_'+z.id]; else E.cm['f_'+z.id]=val; redibujarBase(); });
+  const el=document.createElement(multi?'textarea':'input'); el.id='editor'; el.value=leer()??'';
   if(z.tipo==='num'){ el.inputMode='numeric'; el.style.width='58px'; el.style.left=Math.max(0,z.x*s-29)+'px'; el.style.top=Math.max(0,z.y*s-8)+'px'; el.style.textAlign='center'; }
   else { el.style.left=z.x0*s+'px'; el.style.top=z.y0*s+'px'; el.style.width=Math.max(220,(z.x1-z.x0)*s)+'px'; if(multi) el.style.height=Math.max(90,(z.y1-z.y0)*s)+'px'; }
   let hecho=false;
   const fin=guardar=>{ if(hecho) return; hecho=true;
     if(guardar){ const val=el.value.trim();
       if(z.tipo==='num' && val!=='' && !/^\d+$/.test(val)){ toast(t('t_entero')); hecho=false; el.focus(); return; }
-      if(val==='') delete E.cm['f_'+z.id]; else E.cm['f_'+z.id]=val; redibujarBase(); programarGuardado(); }
+      escribir(val); programarGuardado(); }
     _finEditor=null; if(el.isConnected) el.remove(); };
   _finEditor=fin;
   el.onkeydown=e=>{ if(e.key==='Escape'){ e.preventDefault(); fin(false); } else if(e.key==='Enter' && !(multi && e.shiftKey)){ e.preventDefault(); fin(true); } };
@@ -486,6 +487,10 @@ async function iniciarLienzo(tipo){
     }
   }
   const protegidas=[...Object.values(M.dientes||{}),...Object.values(M.conteos||{})].map(([x,y])=>region(x,y)).filter(Boolean);
+  // perinatal: las casillas de vértebras, sacro y costillas se llenan con un clic sobre la cédula
+  const casConteo=Object.entries(M.conteos||{}).map(([k,[x,y]])=>[k,region(x,y)]).filter(([,Rg])=>Rg);
+  const conteoEn=(x,y)=>{ const c=casConteo.find(([,Rg])=>x>=Rg.bx-4&&y>=Rg.by-4&&x<Rg.bx+Rg.bw+4&&y<Rg.by+Rg.bh+4); if(!c) return null; const [k,Rg]=c;
+    return {id:k, tipo:'num', x:Rg.bx+Rg.bw/2, y:Rg.by, leer:()=>E.conteos[k], escribir:val=>{ if(val==='') delete E.conteos[k]; else E.conteos[k]=val; L?.pintarConteos(); panel(); }}; };
   if(tipo==='mezclado') [642,741].forEach(y=>CM_DX.forEach(x=>{ const Rg=region(x,y); if(Rg && Rg.bw<60 && Rg.bh<60) protegidas.push(Rg); }));
   const enCasilla=(x,y)=>protegidas.some(Rg=>x>=Rg.bx&&y>=Rg.by&&x<Rg.bx+Rg.bw&&y<Rg.by+Rg.bh && Rg.mask.getContext('2d').getImageData(Math.floor(x-Rg.bx),Math.floor(y-Rg.by),1,1).data[3]>0);
   capa.onpointerdown=e=>{
@@ -493,6 +498,7 @@ async function iniciarLienzo(tipo){
     if(tipo==='mezclado'){ const z=zonaCM(p[0],p[1]); if(z){ e.preventDefault?.();
       if(z.tipo==='chk'){ if(E.cm['f_'+z.id]) delete E.cm['f_'+z.id]; else E.cm['f_'+z.id]='1'; redibujarBase(); programarGuardado(); }
       else zonaPendiente=z; return; } }
+    { const z=conteoEn(p[0],p[1]); if(z){ zonaPendiente=z; return; } }
     if(enCasilla(p[0],p[1])){ toast(tipo==='mezclado'?t('t_casillaCM'):t('t_casilla')); return; }
     if($('#hContorno').checked){ R=region(p[0],p[1]); if(!R){ toast(t('t_contorno')); return; } }
     else R={bx:0,by:0,bw:W,bh:H,mask:null};
@@ -503,7 +509,7 @@ async function iniciarLienzo(tipo){
     if(herr==='rellenar' || herr==='vaciar'){ fctx.fillRect(R.bx,R.by,R.bw,R.bh); componer(); programarGuardado(); return; }
     dib=true; capa.setPointerCapture(e.pointerId); ult=p; segmento(p,p); componer();
   };
-  capa.onpointermove=e=>{ if(!dib){ if(tipo==='mezclado'){ const p=pt(e); capa.style.cursor=zonaCM(p[0],p[1])?'pointer':'crosshair'; } return; } const p=pt(e); segmento(ult,p); ult=p; componer(); };
+  capa.onpointermove=e=>{ if(!dib){ const p=pt(e); capa.style.cursor=(tipo==='mezclado'&&zonaCM(p[0],p[1]))||conteoEn(p[0],p[1])?'pointer':'crosshair'; return; } const p=pt(e); segmento(ult,p); ult=p; componer(); };
   let zonaPendiente=null;
   capa.onclick=()=>{ const z=zonaPendiente; zonaPendiente=null; if(z) editarCM(z); };
   capa.onpointerup=capa.onpointercancel=()=>{ if(dib){ dib=false; if(!$('#hContorno').checked){ pintarDientes(); pintarConteos(); } programarGuardado(); } };
