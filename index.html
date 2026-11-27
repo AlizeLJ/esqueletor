@@ -63,6 +63,10 @@ table.cmd input{width:34px}
 .creditos{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:10px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 #toast.on{opacity:1}
+.idioma{margin-left:auto;align-self:center;display:inline-flex;gap:6px}
+.idioma button{padding:3px;line-height:0;border-radius:5px;opacity:.55}
+.idioma button.on{opacity:1;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.idioma svg{width:28px;height:19px;border-radius:2px;display:block}
 #imprimir{display:none}
 @media print{
   @page{size:letter portrait;margin:8mm}
@@ -76,40 +80,40 @@ table.cmd input{width:34px}
 </style>
 </head>
 <body>
-<header class="top"><h1>Esqueletor</h1><span class="por">de Alizé Lacoste Jeanson · cédulas digitales de conservación del esqueleto</span></header>
+<header class="top"><h1>Esqueletor</h1><span class="por" data-t="subtitulo">de Alizé Lacoste Jeanson · cédulas digitales de conservación del esqueleto</span><span class="idioma"><button data-lang="es" title="Español (México)" aria-label="Español (México)"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce1126"/><circle cx="15" cy="10" r="3.2" fill="#8c5a2b"/><path d="M12.2 11.8q2.8 2.4 5.6 0" stroke="#3f7d3a" stroke-width=".9" fill="none"/></svg></button><button data-lang="fr" title="Français" aria-label="Français"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg></button></span></header>
 <main>
   <fieldset>
-    <legend>Datos de la cédula</legend>
+    <legend data-t="datos">Datos de la cédula</legend>
     <div class="campos">
-      <label>Tipo de cédula<select id="tipo">
-        <option value="adulto">esqueleto de persona adulta</option>
-        <option value="infante">esqueleto de persona subadulta</option>
-        <option value="perinatal">esqueleto de persona perinatal</option>
-        <option value="mezclado">huesos sin individualización</option></select></label>
-      <label>Proyecto / operación<input type="text" data-campo="proyecto"></label>
-      <label>Temporada / fecha<input type="text" data-campo="temporada"></label>
-      <label>Sector / estructura<input type="text" data-campo="sector"></label>
-      <label>Contexto<input type="text" data-campo="contexto"></label>
-      <label>Clave individual (letra)<input type="text" data-campo="clave"></label>
+      <label><span data-t="tipoCed">Tipo de cédula</span><select id="tipo">
+        <option value="adulto" data-t="op_adulto">esqueleto de persona adulta</option>
+        <option value="infante" data-t="op_infante">esqueleto de persona subadulta</option>
+        <option value="perinatal" data-t="op_perinatal">esqueleto de persona perinatal</option>
+        <option value="mezclado" data-t="op_mezclado">huesos sin individualización</option></select></label>
+      <label><span data-t="c_proyecto">Proyecto / operación</span><input type="text" data-campo="proyecto"></label>
+      <label><span data-t="c_temporada">Temporada / fecha</span><input type="text" data-campo="temporada"></label>
+      <label><span data-t="c_sector">Sector / estructura</span><input type="text" data-campo="sector"></label>
+      <label><span data-t="c_contexto">Contexto</span><input type="text" data-campo="contexto"></label>
+      <label><span data-t="c_clave">Clave individual (letra)</span><input type="text" data-campo="clave"></label>
     </div>
   </fieldset>
 
   <div id="wrap">
     <div>
-      <h2>Huesos</h2>
+      <h2 data-t="huesos">Huesos</h2>
       <div class="herr">
-        <span class="grupo" id="gHerr"><button data-h="rellenar" class="on" title="pinta el hueso completo con un clic">🪣 rellenar hueso</button><button data-h="pincel" title="pinta sólo la parte que recorras">✎ pincel</button><button data-h="borrar" title="borra donde pases">⌫ borrador</button><button data-h="vaciar" title="borra el hueso completo con un clic">✕ vaciar hueso</button></span>
-        <span class="grupo" id="gEstilo"><button data-e="solido" class="on"><span class="sw" style="background:#000"></span> presente</button><button data-e="diag"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> ubicación insegura</button><button data-e="cruz"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> fragmentada / erosionada</button></span>
+        <span class="grupo" id="gHerr"><button data-h="rellenar" class="on" data-t="h_rellenar" data-tt="h_rellenar_t" title="pinta el hueso completo con un clic">🪣 rellenar hueso</button><button data-h="pincel" data-t="h_pincel" data-tt="h_pincel_t" title="pinta sólo la parte que recorras">✎ pincel</button><button data-h="borrar" data-t="h_borrar" data-tt="h_borrar_t" title="borra donde pases">⌫ borrador</button><button data-h="vaciar" data-t="h_vaciar" data-tt="h_vaciar_t" title="borra el hueso completo con un clic">✕ vaciar hueso</button></span>
+        <span class="grupo" id="gEstilo"><button data-e="solido" class="on"><span class="sw" style="background:#000"></span> <span data-t="e_presente">presente</span></button><button data-e="diag"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> <span data-t="e_diag">ubicación insegura</span></button><button data-e="cruz"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> <span data-t="e_cruz">fragmentada / erosionada</span></button></span>
       </div>
       <div class="herr">
-        <label class="chk" title="el color no sale del contorno negro del hueso donde empiezas"><input type="checkbox" id="hContorno" checked> respetar contornos</label>
-        <label class="chk">color <input type="color" id="hColor" value="#000000"></label>
-        <label class="chk">grosor <input type="range" id="hTam" min="2" max="60" value="16"></label>
-        <button id="hDeshacer">↶ deshacer</button>
-        <button id="hLimpiar">limpiar dibujo</button>
+        <label class="chk" data-tt="contorno_t" title="el color no sale del contorno negro del hueso donde empiezas"><input type="checkbox" id="hContorno" checked> <span data-t="contorno">respetar contornos</span></label>
+        <label class="chk"><span data-t="color">color</span> <input type="color" id="hColor" value="#000000"></label>
+        <label class="chk"><span data-t="grosor">grosor</span> <input type="range" id="hTam" min="2" max="60" value="16"></label>
+        <button id="hDeshacer" data-t="deshacer">↶ deshacer</button>
+        <button id="hLimpiar" data-t="limpiar">limpiar dibujo</button>
       </div>
-      <div class="leyCed"><b>Leyenda de los huesos:</b><span><span class="sw" style="background:#000"></span> parte presente / ubicación precisa</span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> parte presente / ubicación exacta insegura</span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> parte fragmentada o erosionada</span></div>
-      <p class="ayuda">Haz clic dentro de un hueso (con ratón, lápiz o dedo): el color no sale de su contorno negro. «Rellenar hueso» lo pinta completo; «pincel» pinta sólo lo que recorras (por ejemplo, un tercio de la diáfisis). Las casillas de dientes y de conteos se llenan desde el panel de la derecha.</p>
+      <div class="leyCed"><b data-t="leyHuesos">Leyenda de los huesos:</b><span><span class="sw" style="background:#000"></span> <span data-t="l_solido">parte presente / ubicación precisa</span></span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> <span data-t="l_diag">parte presente / ubicación exacta insegura</span></span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> <span data-t="l_cruz">parte fragmentada o erosionada</span></span></div>
+      <p class="ayuda" data-t="ayudaHuesos">Haz clic dentro de un hueso (con ratón, lápiz o dedo): el color no sale de su contorno negro. «Rellenar hueso» lo pinta completo; «pincel» pinta sólo lo que recorras (por ejemplo, un tercio de la diáfisis). Las casillas de dientes y de conteos se llenan desde el panel de la derecha.</p>
       <div class="lienzo" id="lienzo"><canvas id="cBase"></canvas><canvas id="cCapa" class="capa"></canvas></div>
     </div>
     <div>
@@ -118,12 +122,12 @@ table.cmd input{width:34px}
   </div>
 
   <div class="acciones">
-    <button class="pri" id="bPNG">⬇ Descargar imagen (PNG)</button>
-    <button id="bPDF">🖨 Imprimir / guardar como PDF</button>
-    <button id="bNueva">Nueva cédula</button>
+    <button class="pri" id="bPNG" data-t="bPNG">⬇ Descargar imagen (PNG)</button>
+    <button id="bPDF" data-t="bPDF">🖨 Imprimir / guardar como PDF</button>
+    <button id="bNueva" data-t="bNueva">Nueva cédula</button>
   </div>
-  <p class="ayuda">Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.</p>
-  <div class="creditos">
+  <p class="ayuda" data-t="notaBorrador">Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.</p>
+  <div class="creditos" data-th="creditos">
     <b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.
   </div>
 </main>
@@ -132,23 +136,108 @@ table.cmd input{width:34px}
 <script>
 "use strict";
 const MAPA={"adulto":{"r":0,"dientes":{"11":[541,288],"12":[521,288],"13":[500,289],"14":[477,288],"15":[451,288],"16":[421,288],"17":[388,288],"18":[355,288],"21":[560,288],"22":[580,288],"23":[601,289],"24":[624,288],"25":[650,288],"26":[680,288],"27":[713,288],"28":[745,288],"31":[560,317],"32":[580,317],"33":[601,315],"34":[624,317],"35":[650,317],"36":[680,317],"37":[713,317],"38":[745,317],"41":[541,317],"42":[521,317],"43":[500,315],"44":[477,317],"45":[451,317],"46":[421,317],"47":[388,317],"48":[355,317]}},"infante":{"r":0,"dientes":{"11":[717,286],"12":[701,286],"13":[683,287],"14":[664,286],"15":[642,286],"16":[617,286],"17":[590,286],"18":[563,286],"21":[733,286],"22":[749,286],"23":[766,287],"24":[786,286],"25":[808,286],"26":[832,286],"27":[860,286],"28":[887,286],"31":[733,309],"32":[749,309],"33":[766,308],"34":[786,309],"35":[808,309],"36":[832,309],"37":[860,309],"38":[887,309],"41":[717,309],"42":[701,309],"43":[683,308],"44":[664,309],"45":[642,309],"46":[617,309],"47":[590,309],"48":[563,309],"51":[717,341],"52":[701,341],"53":[683,342],"54":[664,341],"55":[645,341],"61":[733,341],"62":[749,341],"63":[766,342],"64":[786,341],"65":[805,341],"71":[733,363],"72":[749,363],"73":[766,362],"74":[786,363],"75":[805,363],"81":[717,363],"82":[701,363],"83":[683,362],"84":[664,363],"85":[645,363]}},"perinatal":{"r":0,"dientes":{"55":[847,1246],"54":[890,1246],"53":[933,1249],"52":[972,1246],"51":[1008,1246],"61":[1044,1246],"62":[1079,1246],"63":[1119,1249],"64":[1162,1246],"65":[1205,1246],"85":[847,1295],"84":[890,1295],"83":[933,1294],"82":[972,1295],"81":[1008,1295],"71":[1044,1295],"72":[1079,1295],"73":[1119,1294],"74":[1162,1295],"75":[1205,1295]},"conteos":{"cervicales arcos der":[968,2500],"cervicales cuerpos":[1069,2500],"cervicales arcos izq":[1170,2500],"torácicas arcos der":[968,2542],"torácicas cuerpos":[1069,2541],"torácicas arcos izq":[1170,2541],"lumbares arcos der":[968,2583],"lumbares cuerpos":[1069,2583],"lumbares arcos izq":[1170,2583],"sacro alas der":[870,2714],"sacro arcos der":[950,2714],"sacro cuerpos":[1040,2714],"sacro arcos izq":[1131,2714],"sacro alas izq":[1212,2714],"costillas der":[1026,2815],"costillas izq":[1105,2815]}}};
-const VERSION='6'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
-const ARCHIVO=Object.fromEntries(['adulto','infante','perinatal','mezclado'].map(k=>[k,`${k}.png?v=${VERSION}`]));
-const TITULO={adulto:'ESQUELETO DE PERSONA ADULTA',infante:'ESQUELETO DE PERSONA SUBADULTA',perinatal:'ESQUELETO DE PERSONA PERINATAL',mezclado:'HUESOS SIN INDIVIDUALIZACIÓN'};
-const NOMBRE_ARCHIVO={adulto:'adulto',infante:'subadulto',perinatal:'perinatal',mezclado:'sin_individualizacion'};
+const VERSION='7'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
+const archivo=k=>`${k}${LANG==='fr'?'_fr':''}.png?v=${VERSION}`; // plantillas en francés: *_fr.png
 // créditos al pie de cada cédula: [x centro, y de la 1.ª línea, tamaño de letra] (px de la plantilla) y texto del dibujo
 // créditos en vertical, del lado derecho: [x de la 1.ª línea, y del centro, tamaño de letra] por hoja (px de la plantilla)
 const CREDITO={adulto:[[1236,824,13]],infante:[[1236,825,13]],perinatal:[[2070,1462,21]],mezclado:[[1186,1150,12],[1186,2870,12]]};
 // leyenda del lado izquierdo: [x, y, ancho] (px de la plantilla); en huesos sin individualización ya viene en la ficha
 const LEYENDA={adulto:[22,640,285],infante:[22,600,390],perinatal:[30,1180,410]};
-const AUTORES={
-  adulto:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.",
-  infante:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por P. Courtaud, H. Duday y M. Guillon.",
-  perinatal:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por A. M. Tillier y H. Duday.",
-  mezclado:"Ficha elaborada por P. Courtaud, a partir de D. Bonnissent."};
-const CREDITO_TXT='Digitalización: Alizé Lacoste Jeanson (Esqueletor)';
 const ESTADOS=[['presente in situ','■'],['aislado de identificación segura','▨'],['aislado de identificación insegura','?'],['perdido ante mortem','X'],['agenesia','A'],['germen presente in situ','I'],['germen aislado de identificación segura','L'],['germen aislado de identificación insegura','•']];
-const ABR=Object.fromEntries(ESTADOS);
+/* ---------- idiomas: español (México) y francés ---------- */
+let LANG=(()=>{ try{ const g=localStorage.getItem('esqueletor_idioma'); if(g==='es'||g==='fr') return g; }catch(e){} return /^fr/i.test(navigator.language||'')?'fr':'es'; })();
+const TXT={
+ es:{
+  titulo_pag:'Esqueletor', subtitulo:'de Alizé Lacoste Jeanson · cédulas digitales de conservación del esqueleto',
+  datos:'Datos de la cédula', tipoCed:'Tipo de cédula',
+  op_adulto:'esqueleto de persona adulta', op_infante:'esqueleto de persona subadulta', op_perinatal:'esqueleto de persona perinatal', op_mezclado:'huesos sin individualización',
+  c_proyecto:'Proyecto / operación', c_temporada:'Temporada / fecha', c_sector:'Sector / estructura', c_contexto:'Contexto', c_clave:'Clave individual (letra)',
+  huesos:'Huesos',
+  h_rellenar:'🪣 rellenar hueso', h_rellenar_t:'pinta el hueso completo con un clic', h_pincel:'✎ pincel', h_pincel_t:'pinta sólo la parte que recorras',
+  h_borrar:'⌫ borrador', h_borrar_t:'borra donde pases', h_vaciar:'✕ vaciar hueso', h_vaciar_t:'borra el hueso completo con un clic',
+  e_presente:'presente', e_diag:'ubicación insegura', e_cruz:'fragmentada / erosionada',
+  contorno:'respetar contornos', contorno_t:'el color no sale del contorno negro del hueso donde empiezas', color:'color', grosor:'grosor',
+  deshacer:'↶ deshacer', limpiar:'limpiar dibujo',
+  leyHuesos:'Leyenda de los huesos:', l_solido:'parte presente / ubicación precisa', l_diag:'parte presente / ubicación exacta insegura', l_cruz:'parte fragmentada o erosionada',
+  ayudaHuesos:'Haz clic dentro de un hueso (con ratón, lápiz o dedo): el color no sale de su contorno negro. «Rellenar hueso» lo pinta completo; «pincel» pinta sólo lo que recorras (por ejemplo, un tercio de la diáfisis). Las casillas de dientes y de conteos se llenan desde el panel de la derecha.',
+  bPNG:'⬇ Descargar imagen (PNG)', bPDF:'🖨 Imprimir / guardar como PDF', bNueva:'Nueva cédula',
+  notaBorrador:'Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.',
+  creditos:'<b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.',
+  // sobre la cédula
+  tit_adulto:'ESQUELETO DE PERSONA ADULTA', tit_infante:'ESQUELETO DE PERSONA SUBADULTA', tit_perinatal:'ESQUELETO DE PERSONA PERINATAL', tit_mezclado:'HUESOS SIN INDIVIDUALIZACIÓN',
+  k_proyecto:'Proyecto / operación', k_temporada:'Temporada / fecha', k_sector:'Sector / estructura', k_contexto:'Contexto', k_clave:'Clave individual',
+  ley:'Leyenda', leyH:'Huesos:', leyD:'Dientes:',
+  aut_adulto:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.',
+  aut_infante:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por P. Courtaud, H. Duday y M. Guillon.',
+  aut_perinatal:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por A. M. Tillier y H. Duday.',
+  aut_mezclado:'Ficha elaborada por P. Courtaud, a partir de D. Bonnissent.',
+  credito:'Digitalización: Alizé Lacoste Jeanson (Esqueletor)',
+  arch:'cedula', arch_adulto:'adulto', arch_infante:'subadulto', arch_perinatal:'perinatal', arch_mezclado:'sin_individualizacion',
+  // panel de dientes
+  dientes:'Dientes', ayudaDientes:'Elige el estado y haz clic en cada diente: la casilla de la cédula se llena con el código de la leyenda. I, C, P, M = permanentes; i, c, m = deciduos; número arriba (I¹) = superior, abajo (I₁) = inferior.',
+  estadoAplicar:'estado a aplicar:', borrarEstado:'(borrar)', permanentes:'permanentes', deciduos:'deciduos', der:'← derecho', izq:'izquierdo →',
+  leyDientes:'Leyenda de los dientes:', sinRegistrar:'sin registrar', sup:'sup', inf:'inf', lado_d:'der', lado_i:'izq',
+  conteosTit:'Vértebras, sacro y costillas', conteosAyuda:'Número de elementos presentes; se escriben en la tabla de la cédula.',
+  alasDer:'alas der.', arcosDer:'arcos der.', cuerpos:'cuerpos', arcosIzq:'arcos izq.', alasIzq:'alas izq.',
+  g_cervicales:'cervicales', 'g_torácicas':'torácicas', g_lumbares:'lumbares', g_sacro:'sacro', costillas:'costillas',
+  cmTit:'Dientes: número de piezas', cmAyuda:'Cuántos dientes de cada tipo hay en el conjunto. Fila de arriba = superiores; fila de abajo = inferiores. Se escriben en las casillas «n.º» de la cédula.',
+  // avisos
+  t_casillaCM:'Esa casilla se llena con los números del panel de la derecha.', t_casilla:'Esa casilla se llena desde el panel de la derecha.',
+  t_contorno:'Haz clic dentro del contorno de un hueso.', t_nadaDeshacer:'No hay nada que deshacer.', q_limpiar:'¿Borrar todo lo pintado en esta cédula?',
+  t_entero:'Escribe un número entero.', t_descargada:'Imagen descargada.',
+  q_nueva:'¿Empezar una cédula nueva? Se borra lo llenado en este navegador (descarga antes la imagen si la necesitas).', t_nueva:'Cédula nueva.',
+  t_recuperado:'Se recuperó el borrador guardado en este navegador.', t_plantilla:'No se pudo cargar la plantilla'
+ },
+ fr:{
+  titulo_pag:'Esqueletor', subtitulo:'d’Alizé Lacoste Jeanson · fiches numériques de conservation du squelette',
+  datos:'Données de la fiche', tipoCed:'Type de fiche',
+  op_adulto:'squelette de personne adulte', op_infante:'squelette de personne immature', op_perinatal:'squelette de personne périnatale', op_mezclado:'ossements non individualisés',
+  c_proyecto:'Projet / opération', c_temporada:'Campagne / date', c_sector:'Secteur / structure', c_contexto:'Contexte', c_clave:'Identifiant individuel (lettre)',
+  huesos:'Os',
+  h_rellenar:'🪣 remplir l’os', h_rellenar_t:'colorie l’os entier en un clic', h_pincel:'✎ pinceau', h_pincel_t:'colorie seulement la partie parcourue',
+  h_borrar:'⌫ gomme', h_borrar_t:'efface là où vous passez', h_vaciar:'✕ vider l’os', h_vaciar_t:'efface l’os entier en un clic',
+  e_presente:'présent', e_diag:'localisation incertaine', e_cruz:'fragmenté / érodé',
+  contorno:'respecter les contours', contorno_t:'la couleur ne dépasse pas le contour noir de l’os où vous commencez', color:'couleur', grosor:'épaisseur',
+  deshacer:'↶ annuler', limpiar:'effacer le dessin',
+  leyHuesos:'Légende des os :', l_solido:'partie présente / localisation précise', l_diag:'partie présente / localisation exacte incertaine', l_cruz:'partie fragmentée ou érodée',
+  ayudaHuesos:'Cliquez à l’intérieur d’un os (souris, stylet ou doigt) : la couleur ne dépasse pas son contour noir. « Remplir l’os » le colorie en entier ; « pinceau » ne colorie que ce que vous parcourez (par exemple, un tiers de la diaphyse). Les cases des dents et des décomptes se remplissent depuis le panneau de droite.',
+  bPNG:'⬇ Télécharger l’image (PNG)', bPDF:'🖨 Imprimer / enregistrer en PDF', bNueva:'Nouvelle fiche',
+  notaBorrador:'Tout reste dans ce navigateur : ce que vous remplissez est enregistré uniquement comme brouillon sur cet appareil (rien n’est envoyé à un serveur). Téléchargez l’image à la fin ; « Nouvelle fiche » efface le brouillon.',
+  creditos:'<b>Esqueletor</b> — numérisation et programmation : Alizé Lacoste Jeanson. Dessins des fiches : squelettes adulte, immature et périnatal, d’après T. S. Constandse-Westermann et C. Meiklejohn (adulte modifié par M. Guillon, P. Sellier et P. Courtaud ; immature modifié par P. Courtaud, H. Duday et M. Guillon ; périnatal modifié par A. M. Tillier et H. Duday) ; ossements non individualisés : fiche élaborée par P. Courtaud, d’après D. Bonnissent.',
+  tit_adulto:'SQUELETTE DE PERSONNE ADULTE', tit_infante:'SQUELETTE DE PERSONNE IMMATURE', tit_perinatal:'SQUELETTE DE PERSONNE PÉRINATALE', tit_mezclado:'OSSEMENTS NON INDIVIDUALISÉS',
+  k_proyecto:'Projet / opération', k_temporada:'Campagne / date', k_sector:'Secteur / structure', k_contexto:'Contexte', k_clave:'Identifiant individuel',
+  ley:'Légende', leyH:'Os :', leyD:'Dents :',
+  aut_adulto:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par M. Guillon, P. Sellier et P. Courtaud.',
+  aut_infante:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par P. Courtaud, H. Duday et M. Guillon.',
+  aut_perinatal:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par A. M. Tillier et H. Duday.',
+  aut_mezclado:'Fiche élaborée par P. Courtaud, d’après D. Bonnissent.',
+  credito:'Numérisation : Alizé Lacoste Jeanson (Esqueletor)',
+  arch:'fiche', arch_adulto:'adulte', arch_infante:'immature', arch_perinatal:'perinatal', arch_mezclado:'non_individualises',
+  dientes:'Dents', ayudaDientes:'Choisissez l’état puis cliquez sur chaque dent : la case de la fiche se remplit avec le code de la légende. I, C, P, M = permanentes ; i, c, m = déciduales ; chiffre en haut (I¹) = supérieure, en bas (I₁) = inférieure.',
+  estadoAplicar:'état à appliquer :', borrarEstado:'(effacer)', permanentes:'permanentes', deciduos:'déciduales', der:'← droite', izq:'gauche →',
+  leyDientes:'Légende des dents :', sinRegistrar:'non renseignée', sup:'sup.', inf:'inf.', lado_d:'D', lado_i:'G',
+  conteosTit:'Vertèbres, sacrum et côtes', conteosAyuda:'Nombre d’éléments présents ; ils s’inscrivent dans le tableau de la fiche.',
+  alasDer:'ailes D', arcosDer:'arcs D', cuerpos:'corps', arcosIzq:'arcs G', alasIzq:'ailes G',
+  g_cervicales:'cervicales', 'g_torácicas':'thoraciques', g_lumbares:'lombaires', g_sacro:'sacrum', costillas:'côtes',
+  cmTit:'Dents : nombre de pièces', cmAyuda:'Combien de dents de chaque type compte l’ensemble. Ligne du haut = supérieures ; ligne du bas = inférieures. Les nombres s’inscrivent dans les cases « n° » de la fiche.',
+  t_casillaCM:'Cette case se remplit avec les nombres du panneau de droite.', t_casilla:'Cette case se remplit depuis le panneau de droite.',
+  t_contorno:'Cliquez à l’intérieur du contour d’un os.', t_nadaDeshacer:'Rien à annuler.', q_limpiar:'Effacer tout ce qui a été colorié sur cette fiche ?',
+  t_entero:'Saisissez un nombre entier.', t_descargada:'Image téléchargée.',
+  q_nueva:'Commencer une nouvelle fiche ? Ce qui a été rempli dans ce navigateur sera effacé (téléchargez d’abord l’image si besoin).', t_nueva:'Nouvelle fiche.',
+  t_recuperado:'Le brouillon enregistré dans ce navigateur a été récupéré.', t_plantilla:'Impossible de charger le modèle'
+ }};
+// estados de los dientes: la clave (en español) es la que se guarda; en francés sólo cambia lo que se muestra
+const ESTADO_FR={'presente in situ':'présente in situ','aislado de identificación segura':'isolée, identification certaine','aislado de identificación insegura':'isolée, identification incertaine','perdido ante mortem':'perdue ante mortem','agenesia':'agénésie','germen presente in situ':'germe présent in situ','germen aislado de identificación segura':'germe isolé, identification certaine','germen aislado de identificación insegura':'germe isolé, identification incertaine'};
+const t=k=>TXT[LANG][k]??TXT.es[k]??k;
+const nomEstado=e=>LANG==='fr'?(ESTADO_FR[e]||e):e;
+function aplicarIdioma(){
+  document.documentElement.lang=LANG==='fr'?'fr':'es-MX';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-tt]').forEach(el=>el.title=t(el.dataset.tt));
+  document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
+  document.querySelectorAll('.idioma button').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+}
+const ABR=Object.fromEntries(ESTADOS); // claves internas en español (también en el borrador)
 const FDI_P=[[18,17,16,15,14,13,12,11,0,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,0,31,32,33,34,35,36,37,38]];
 const FDI_D=[[55,54,53,52,51,0,61,62,63,64,65],[85,84,83,82,81,0,71,72,73,74,75]];
 // huesos sin individualización: casillas «n.º» de dientes y encabezado de la plantilla
@@ -161,11 +250,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let _tt; const toast=m=>{ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('on'),3500); };
 function nombreDiente(fdi, modo){
-  fdi=Number(fdi); const c=Math.floor(fdi/10), t=fdi%10, dec=c>=5, sup=[1,2,5,6].includes(c), der=[1,4,5,8].includes(c);
-  const base = dec ? ['','i1','i2','c','m1','m2'][t] : ['','I1','I2','C','P1','P2','M1','M2','M3'][t];
+  fdi=Number(fdi); const c=Math.floor(fdi/10), n=fdi%10, dec=c>=5, sup=[1,2,5,6].includes(c), der=[1,4,5,8].includes(c);
+  const base = dec ? ['','i1','i2','c','m1','m2'][n] : ['','I1','I2','C','P1','P2','M1','M2','M3'][n];
   const letra=base.replace(/\d/,''), num=base.replace(/\D/,'');
   if(modo==='corto') return letra + (num ? (sup?{1:'¹',2:'²',3:'³'}[num]:{1:'₁',2:'₂',3:'₃'}[num]) : '');
-  return `${base} ${sup?'sup':'inf'} ${der?'der':'izq'}`;
+  return `${base} ${sup?t('sup'):t('inf')} ${der?t('lado_d'):t('lado_i')}`;
 }
 
 /* ---------- borrador: IndexedDB (se queda en este navegador) ---------- */
@@ -180,7 +269,7 @@ let L=null; // lienzo actual
 let _guardarT=null;
 function programarGuardado(){ clearTimeout(_guardarT); _guardarT=setTimeout(guardarBorrador, 1200); }
 async function guardarBorrador(){
-  if(L){ E.capas[E.tipo]={ c:await new Promise(r=>L.capa.toBlob(r,'image/png')), p:await new Promise(r=>L.pres.toBlob(r,'image/png')) }; }
+  const l=L; if(l){ E.capas[l.tipo]={ c:await new Promise(r=>l.capa.toBlob(r,'image/png')), p:await new Promise(r=>l.pres.toBlob(r,'image/png')) }; }
   await DB.set('borrador', {tipo:E.tipo, campos:E.campos, dientes:E.dientes, conteos:E.conteos, cm:E.cm, capas:E.capas});
 }
 const cargarImagen=src=>new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=typeof src==='string'?src:URL.createObjectURL(src); });
@@ -201,16 +290,16 @@ function dibujarEncabezado(cx, tipo, W, H){
     cx.restore();
   }
   {
-    cx.textAlign='center'; linea(cx, TITULO[tipo], W/2, 62*u, W*0.8, Math.round(30*u), true);
+    cx.textAlign='center'; linea(cx, t('tit_'+tipo), W/2, 62*u, W*0.8, Math.round(30*u), true);
     cx.textAlign='left';
-    const campo=(et, val, x, y, ancho)=>{ cx.fillStyle='#555'; const w=linea(cx, et+': ', x, y, ancho, Math.round(17*u));
+    const campo=(et, val, x, y, ancho)=>{ cx.fillStyle='#555'; const w=linea(cx, et+(LANG==='fr'?' : ':': '), x, y, ancho, Math.round(17*u));
       cx.fillStyle='#000'; if(val && String(val).trim()) linea(cx, String(val).trim(), x+w, y, ancho-w, Math.round(18*u), true);
       else { cx.strokeStyle='#999'; cx.lineWidth=Math.max(1,u); cx.beginPath(); cx.moveTo(x+w, y+3*u); cx.lineTo(x+ancho-10*u, y+3*u); cx.stroke(); } };
-    campo('Proyecto / operación', c.proyecto, 70*u, 112*u, 640*u);
-    campo('Temporada / fecha', c.temporada, 730*u, 112*u, 480*u);
-    campo('Sector / estructura', c.sector, 70*u, 152*u, 450*u);
-    campo('Contexto', c.contexto, 540*u, 152*u, 380*u);
-    campo('Clave individual', c.clave, 940*u, 152*u, 270*u);
+    campo(t('k_proyecto'), c.proyecto, 70*u, 112*u, 640*u);
+    campo(t('k_temporada'), c.temporada, 730*u, 112*u, 480*u);
+    campo(t('k_sector'), c.sector, 70*u, 152*u, 450*u);
+    campo(t('k_contexto'), c.contexto, 540*u, 152*u, 380*u);
+    campo(t('k_clave'), c.clave, 940*u, 152*u, 270*u);
   }
   // leyenda del lado izquierdo
   if(LEYENDA[tipo]){ const [lx,ly,ancho]=LEYENDA[tipo], f=Math.round(13*u), lh=f*1.25, sw=22*u, sh=15*u;
@@ -220,27 +309,27 @@ function dibujarEncabezado(cx, tipo, W, H){
       else if(tipoM==='diag'||tipoM==='cruz'){ cx.lineWidth=Math.max(1,1.1*u); for(let k=-sh;k<sw+sh;k+=5*u){ cx.beginPath(); cx.moveTo(x+k,yc+sh/2); cx.lineTo(x+k+sh,yc-sh/2); cx.stroke(); if(tipoM==='cruz'){ cx.beginPath(); cx.moveTo(x+k,yc-sh/2); cx.lineTo(x+k+sh,yc+sh/2); cx.stroke(); } } }
       else if(txt){ cx.fillStyle='#000'; cx.font=`bold ${f}px system-ui, sans-serif`; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(txt,x+sw/2,yc+1); }
       cx.restore(); cx.strokeStyle='#000'; cx.lineWidth=Math.max(1,1.2*u); cx.strokeRect(x,yc-sh/2,sw,sh); };
-    const lineas=(t,w)=>{ cx.font=`${f}px system-ui, sans-serif`; const out=[]; let l=''; for(const p of t.split(' ')){ const n=l?l+' '+p:p; if(cx.measureText(n).width>w && l){ out.push(l); l=p; } else l=n; } if(l) out.push(l); return out; };
+    const lineas=(s,w)=>{ cx.font=`${f}px system-ui, sans-serif`; const out=[]; let l=''; for(const p of s.split(' ')){ const n=l?l+' '+p:p; if(cx.measureText(n).width>w && l){ out.push(l); l=p; } else l=n; } if(l) out.push(l); return out; };
     const item=(tipoM,txt,et)=>{ const ls=lineas(et, ancho-sw-8*u); muestra(lx, y+lh/2, tipoM, txt);
-      cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`${f}px system-ui, sans-serif`; ls.forEach((t,k)=>cx.fillText(t, lx+sw+8*u, y+lh/2+k*lh+1)); y+=ls.length*lh+6*u; };
-    const titulo=t=>{ cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`bold ${f}px system-ui, sans-serif`; cx.fillText(t, lx, y+lh/2); y+=lh+5*u; };
-    titulo('Leyenda'); y+=2*u; titulo('Huesos:');
-    item('solido','','parte presente / ubicación precisa'); item('diag','','parte presente / ubicación exacta insegura'); item('cruz','','parte fragmentada o erosionada');
-    y+=8*u; titulo('Dientes:');
-    ESTADOS.forEach(([e,m])=>item(m==='■'?'solido':m==='▨'?'diag':'txt', m==='■'||m==='▨'?'':m, e));
+      cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`${f}px system-ui, sans-serif`; ls.forEach((s,k)=>cx.fillText(s, lx+sw+8*u, y+lh/2+k*lh+1)); y+=ls.length*lh+6*u; };
+    const titulo=s=>{ cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`bold ${f}px system-ui, sans-serif`; cx.fillText(s, lx, y+lh/2); y+=lh+5*u; };
+    titulo(t('ley')); y+=2*u; titulo(t('leyH'));
+    item('solido','',t('l_solido')); item('diag','',t('l_diag')); item('cruz','',t('l_cruz'));
+    y+=8*u; titulo(t('leyD'));
+    ESTADOS.forEach(([e,m])=>item(m==='■'?'solido':m==='▨'?'diag':'txt', m==='■'||m==='▨'?'':m, nomEstado(e)));
   }
   // créditos en vertical, del lado derecho (como en la ficha original de contextos mezclados)
-  for(const [x,yc,t] of CREDITO[tipo]){ cx.save(); cx.translate(x,yc); cx.rotate(-Math.PI/2); cx.fillStyle='#555'; cx.textAlign='center'; cx.textBaseline='middle';
-    cx.font=`italic ${t}px system-ui, sans-serif`; cx.fillText(AUTORES[tipo],0,0); cx.fillText(CREDITO_TXT,0,t*1.45); cx.restore(); }
+  for(const [x,yc,tm] of CREDITO[tipo]){ cx.save(); cx.translate(x,yc); cx.rotate(-Math.PI/2); cx.fillStyle='#555'; cx.textAlign='center'; cx.textBaseline='middle';
+    cx.font=`italic ${tm}px system-ui, sans-serif`; cx.fillText(t('aut_'+tipo),0,0); cx.fillText(t('credito'),0,tm*1.45); cx.restore(); }
   cx.restore();
 }
 function redibujarBase(){ if(!L) return; const {bctx,img,W,H}=L; bctx.fillStyle='#fff'; bctx.fillRect(0,0,W,H); bctx.drawImage(img,0,0); dibujarEncabezado(bctx, L.tipo, W, H); }
 
 /* ---------- lienzo (mismo sistema de llenado que la base de datos) ---------- */
 async function iniciarLienzo(tipo){
-  if(L){ E.capas[L.tipo]={ c:await new Promise(r=>L.capa.toBlob(r,'image/png')), p:await new Promise(r=>L.pres.toBlob(r,'image/png')) }; }
+  const l0=L; if(l0){ E.capas[l0.tipo]={ c:await new Promise(r=>l0.capa.toBlob(r,'image/png')), p:await new Promise(r=>l0.pres.toBlob(r,'image/png')) }; }
   const base=$('#cBase'), capa=$('#cCapa');
-  let img; try{ img=await cargarImagen(ARCHIVO[tipo]); }catch(e){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p style="padding:20px">No se pudo cargar la plantilla ${esc(ARCHIVO[tipo])}.</p>`); return; }
+  let img; try{ img=await cargarImagen(archivo(tipo)); }catch(e){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p style="padding:20px">${esc(t('t_plantilla'))} ${esc(archivo(tipo))}.</p>`); return; }
   const W=img.naturalWidth, H=img.naturalHeight;
   base.width=capa.width=W; base.height=capa.height=H;
   const bctx=base.getContext('2d'); const ctx=capa.getContext('2d', {willReadFrequently:true});
@@ -342,8 +431,8 @@ async function iniciarLienzo(tipo){
   const enCasilla=(x,y)=>protegidas.some(Rg=>x>=Rg.bx&&y>=Rg.by&&x<Rg.bx+Rg.bw&&y<Rg.by+Rg.bh && Rg.mask.getContext('2d').getImageData(Math.floor(x-Rg.bx),Math.floor(y-Rg.by),1,1).data[3]>0);
   capa.onpointerdown=e=>{
     const p=pt(e);
-    if(enCasilla(p[0],p[1])){ toast(tipo==='mezclado'?'Esa casilla se llena con los números del panel de la derecha.':'Esa casilla se llena desde el panel de la derecha.'); return; }
-    if($('#hContorno').checked){ R=region(p[0],p[1]); if(!R){ toast('Haz clic dentro del contorno de un hueso.'); return; } }
+    if(enCasilla(p[0],p[1])){ toast(tipo==='mezclado'?t('t_casillaCM'):t('t_casilla')); return; }
+    if($('#hContorno').checked){ R=region(p[0],p[1]); if(!R){ toast(t('t_contorno')); return; } }
     else R={bx:0,by:0,bw:W,bh:H,mask:null};
     guardarPaso();
     snap=document.createElement('canvas'); snap.width=R.bw; snap.height=R.bh; snap.getContext('2d').drawImage(capa,R.bx,R.by,R.bw,R.bh,0,0,R.bw,R.bh);
@@ -354,8 +443,8 @@ async function iniciarLienzo(tipo){
   };
   capa.onpointermove=e=>{ if(!dib) return; const p=pt(e); segmento(ult,p); ult=p; componer(); };
   capa.onpointerup=capa.onpointercancel=()=>{ if(dib){ dib=false; if(!$('#hContorno').checked){ pintarDientes(); pintarConteos(); } programarGuardado(); } };
-  $('#hDeshacer').onclick=()=>{ const s=pila.pop(); if(s){ ctx.putImageData(s.c,0,0); pctx.putImageData(s.p,0,0); programarGuardado(); } else toast('No hay nada que deshacer.'); };
-  $('#hLimpiar').onclick=()=>{ if(!confirm('¿Borrar todo lo pintado en esta cédula?')) return; guardarPaso(); ctx.clearRect(0,0,W,H); pctx.clearRect(0,0,W,H); pintarDientes(); pintarConteos(); programarGuardado(); };
+  $('#hDeshacer').onclick=()=>{ const s=pila.pop(); if(s){ ctx.putImageData(s.c,0,0); pctx.putImageData(s.p,0,0); programarGuardado(); } else toast(t('t_nadaDeshacer')); };
+  $('#hLimpiar').onclick=()=>{ if(!confirm(t('q_limpiar'))) return; guardarPaso(); ctx.clearRect(0,0,W,H); pctx.clearRect(0,0,W,H); pintarDientes(); pintarConteos(); programarGuardado(); };
   Object.assign(L,{pintarDientes, pintarConteos});
   pintarDientes(); pintarConteos();
 }
@@ -365,37 +454,39 @@ function panel(){
   const tipo=E.tipo, p=$('#panelDientes');
   if(tipo==='mezclado'){
     const inp=d=>`<input inputmode="numeric" data-cm="diente ${d}" value="${esc(E.cm['diente '+d]??'')}" title="${esc(nombreDiente(d))}">`;
-    p.innerHTML=`<h2>Dientes: número de piezas</h2>
-     <p class="ayuda">Cuántos dientes de cada tipo hay en el conjunto. Fila de arriba = superiores; fila de abajo = inferiores. Se escriben en las casillas «n.º» de la cédula.</p>
+    p.innerHTML=`<h2>${esc(t('cmTit'))}</h2>
+     <p class="ayuda">${esc(t('cmAyuda'))}</p>
      <div style="overflow-x:auto"><table class="cont cmd"><tr>${CM_FDI_SUP.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr>
      <tr>${CM_FDI_SUP.map(d=>`<td>${inp(d)}</td>`).join('')}</tr><tr>${CM_FDI_INF.map(d=>`<td>${inp(d)}</td>`).join('')}</tr>
      <tr>${CM_FDI_INF.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr></table></div>
-     <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>← derecho</span><span>izquierdo →</span></div>
+     <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>${esc(t('der'))}</span><span>${esc(t('izq'))}</span></div>
 `;
-    p.querySelectorAll('[data-cm]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast('Escribe un número entero.'); i.value=E.cm[i.dataset.cm]??''; return; } if(v==='') delete E.cm[i.dataset.cm]; else E.cm[i.dataset.cm]=v; redibujarBase(); programarGuardado(); });
+    p.querySelectorAll('[data-cm]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast(t('t_entero')); i.value=E.cm[i.dataset.cm]??''; return; } if(v==='') delete E.cm[i.dataset.cm]; else E.cm[i.dataset.cm]=v; redibujarBase(); programarGuardado(); });
     return;
   }
   const clsDiente=e=>{ const i=ESTADOS.findIndex(x=>x[0]===e); return e&&i>=0?'e'+i:''; };
   const disponibles=new Set(Object.keys((MAPA[tipo]||{}).dientes||{}).map(Number));
-  const fila=arr=>`<div class="r">${arr.map(d=>d===0?'<span class="mid"></span>':`<button class="tooth ${clsDiente(E.dientes[d])}" data-d="${d}" title="${esc(nombreDiente(d))} (FDI ${d}) — ${esc(E.dientes[d]||'sin registrar')}"${disponibles.has(d)?'':' disabled style="opacity:.35"'}>${nombreDiente(d,'corto')}<small>${esc(E.dientes[d]?ABR[E.dientes[d]]:'')}</small></button>`).join('')}</div>`;
-  const lados=`<div class="r" style="font-size:11px;color:var(--muted)"><span style="flex:1;text-align:left">← derecho</span><span style="flex:1;text-align:right">izquierdo →</span></div>`;
+  const fila=arr=>`<div class="r">${arr.map(d=>d===0?'<span class="mid"></span>':`<button class="tooth ${clsDiente(E.dientes[d])}" data-d="${d}" title="${esc(nombreDiente(d))} (FDI ${d}) — ${esc(E.dientes[d]?nomEstado(E.dientes[d]):t('sinRegistrar'))}"${disponibles.has(d)?'':' disabled style="opacity:.35"'}>${nombreDiente(d,'corto')}<small>${esc(E.dientes[d]?ABR[E.dientes[d]]:'')}</small></button>`).join('')}</div>`;
+  const lados=`<div class="r" style="font-size:11px;color:var(--muted)"><span style="flex:1;text-align:left">${esc(t('der'))}</span><span style="flex:1;text-align:right">${esc(t('izq'))}</span></div>`;
   const perm=[...disponibles].some(d=>d<50), dec=[...disponibles].some(d=>d>50);
-  p.innerHTML=`<h2>Dientes</h2>
-   <p class="ayuda">Elige el estado y haz clic en cada diente: la casilla de la cédula se llena con el código de la leyenda. I, C, P, M = permanentes; i, c, m = deciduos; número arriba (I¹) = superior, abajo (I₁) = inferior.</p>
-   <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">estado a aplicar: <select id="odoEstado" style="width:auto">${ESTADOS.map(([e])=>`<option>${esc(e)}</option>`).join('')}<option value="">(borrar)</option></select></div>
-   ${perm?`<div class="muted" style="font-size:12px">permanentes</div><div class="odo">${lados}${fila(FDI_P[0])}${fila(FDI_P[1])}</div>`:''}
-   ${dec?`<div class="muted" style="font-size:12px">deciduos</div><div class="odo">${lados}${fila(FDI_D[0])}${fila(FDI_D[1])}</div>`:''}
-   <div class="leyCed"><b>Leyenda de los dientes:</b>${ESTADOS.map(([e,m])=>`<span><span class="sw" style="${m==='■'?'background:#000':m==='▨'?'background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)':''}">${m==='■'||m==='▨'?'':esc(m)}</span> ${esc(e)}</span>`).join('')}</div>
-   ${tipo==='perinatal'?`<h2 style="margin-top:14px">Vértebras, sacro y costillas</h2><p class="ayuda">Número de elementos presentes; se escriben en la tabla de la cédula.</p>
-   <table class="cont"><tr><th></th><th>alas der.</th><th>arcos der.</th><th>cuerpos</th><th>arcos izq.</th><th>alas izq.</th></tr>
-   ${CONTEOS_PERI.map(([g,cs])=>`<tr><th style="text-align:left">${g}</th>${cs.map(c=>c?`<td><input inputmode="numeric" data-conteo="${g} ${c}" value="${esc(E.conteos[g+' '+c]??'')}"></td>`:'<td></td>').join('')}</tr>`).join('')}
-   <tr><th style="text-align:left">costillas</th><td></td><td><input inputmode="numeric" data-conteo="costillas der" value="${esc(E.conteos['costillas der']??'')}"></td><td></td><td><input inputmode="numeric" data-conteo="costillas izq" value="${esc(E.conteos['costillas izq']??'')}"></td><td></td></tr></table>`:''}`;
+  const elegido=document.getElementById('odoEstado')?.value;
+  p.innerHTML=`<h2>${esc(t('dientes'))}</h2>
+   <p class="ayuda">${esc(t('ayudaDientes'))}</p>
+   <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">${esc(t('estadoAplicar'))} <select id="odoEstado" style="width:auto">${ESTADOS.map(([e])=>`<option value="${esc(e)}">${esc(nomEstado(e))}</option>`).join('')}<option value="">${esc(t('borrarEstado'))}</option></select></div>
+   ${perm?`<div class="muted" style="font-size:12px">${esc(t('permanentes'))}</div><div class="odo">${lados}${fila(FDI_P[0])}${fila(FDI_P[1])}</div>`:''}
+   ${dec?`<div class="muted" style="font-size:12px">${esc(t('deciduos'))}</div><div class="odo">${lados}${fila(FDI_D[0])}${fila(FDI_D[1])}</div>`:''}
+   <div class="leyCed"><b>${esc(t('leyDientes'))}</b>${ESTADOS.map(([e,m])=>`<span><span class="sw" style="${m==='■'?'background:#000':m==='▨'?'background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)':''}">${m==='■'||m==='▨'?'':esc(m)}</span> ${esc(nomEstado(e))}</span>`).join('')}</div>
+   ${tipo==='perinatal'?`<h2 style="margin-top:14px">${esc(t('conteosTit'))}</h2><p class="ayuda">${esc(t('conteosAyuda'))}</p>
+   <table class="cont"><tr><th></th><th>${esc(t('alasDer'))}</th><th>${esc(t('arcosDer'))}</th><th>${esc(t('cuerpos'))}</th><th>${esc(t('arcosIzq'))}</th><th>${esc(t('alasIzq'))}</th></tr>
+   ${CONTEOS_PERI.map(([g,cs])=>`<tr><th style="text-align:left">${esc(t('g_'+g))}</th>${cs.map(c=>c?`<td><input inputmode="numeric" data-conteo="${g} ${c}" value="${esc(E.conteos[g+' '+c]??'')}"></td>`:'<td></td>').join('')}</tr>`).join('')}
+   <tr><th style="text-align:left">${esc(t('costillas'))}</th><td></td><td><input inputmode="numeric" data-conteo="costillas der" value="${esc(E.conteos['costillas der']??'')}"></td><td></td><td><input inputmode="numeric" data-conteo="costillas izq" value="${esc(E.conteos['costillas izq']??'')}"></td><td></td></tr></table>`:''}`;
+  if(elegido!=null) $('#odoEstado').value=elegido;
   p.querySelectorAll('.tooth[data-d]').forEach(b=>b.onclick=()=>{
     const e=$('#odoEstado').value, d=b.dataset.d; if((E.dientes[d]||'')===e) return;
     if(e) E.dientes[d]=e; else delete E.dientes[d];
-    b.className='tooth '+clsDiente(e); b.title=`${nombreDiente(d)} (FDI ${d}) — ${e||'sin registrar'}`; b.querySelector('small').textContent=e?ABR[e]:'';
+    b.className='tooth '+clsDiente(e); b.title=`${nombreDiente(d)} (FDI ${d}) — ${e?nomEstado(e):t('sinRegistrar')}`; b.querySelector('small').textContent=e?ABR[e]:'';
     L?.pintarDientes(); programarGuardado(); });
-  p.querySelectorAll('[data-conteo]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast('Escribe un número entero.'); i.value=E.conteos[i.dataset.conteo]??''; return; }
+  p.querySelectorAll('[data-conteo]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast(t('t_entero')); i.value=E.conteos[i.dataset.conteo]??''; return; }
     if(v==='') delete E.conteos[i.dataset.conteo]; else E.conteos[i.dataset.conteo]=v; L?.pintarConteos(); programarGuardado(); });
 }
 
@@ -407,26 +498,31 @@ function imagenFinal(){
   return c;
 }
 const limpio=s=>String(s||'').trim().replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'');
-function nombreSalida(){ const c=E.campos; return ['cedula', NOMBRE_ARCHIVO[E.tipo], ...[c.proyecto,c.temporada,c.sector,c.contexto,c.clave].map(limpio).filter(Boolean)].join('_').slice(0,150); }
-$('#bPNG').onclick=()=>{ if(!L) return; imagenFinal().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nombreSalida()+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('Imagen descargada.'); },'image/png'); };
+function nombreSalida(){ const c=E.campos; return [t('arch'), t('arch_'+E.tipo), ...[c.proyecto,c.temporada,c.sector,c.contexto,c.clave].map(limpio).filter(Boolean)].join('_').slice(0,150); }
+$('#bPNG').onclick=()=>{ if(!L) return; imagenFinal().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nombreSalida()+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast(t('t_descargada')); },'image/png'); };
 $('#bPDF').onclick=()=>{ if(!L) return; const c=imagenFinal(), out=$('#imprimir'); out.innerHTML='';
   const paginas = L.tipo==='mezclado' ? [[0,CM_P2],[CM_P2,L.H-CM_P2]] : [[0,L.H]];
   for(const [y,h] of paginas){ const p=document.createElement('canvas'); p.width=L.W; p.height=h; p.getContext('2d').drawImage(c,0,y,L.W,h,0,0,L.W,h); const i=new Image(); i.src=p.toDataURL('image/png'); i.style.width=Math.min(199, 261*L.W/h).toFixed(1)+'mm'; out.appendChild(i); } // cabe en una hoja carta
   const titulo=document.title; document.title=nombreSalida(); setTimeout(()=>{ window.print(); document.title=titulo; }, 300); };
-$('#bNueva').onclick=async()=>{ if(!confirm('¿Empezar una cédula nueva? Se borra lo llenado en este navegador (descarga antes la imagen si la necesitas).')) return;
+$('#bNueva').onclick=async()=>{ if(!confirm(t('q_nueva'))) return;
   Object.assign(E,{campos:{}, dientes:{}, conteos:{}, cm:{}, capas:{}}); L=null; await DB.del('borrador');
-  document.querySelectorAll('[data-campo]').forEach(i=>i.value=''); panel(); await iniciarLienzo(E.tipo); toast('Cédula nueva.'); };
+  document.querySelectorAll('[data-campo]').forEach(i=>i.value=''); panel(); await iniciarLienzo(E.tipo); toast(t('t_nueva')); };
 
 /* ---------- inicio ---------- */
 document.querySelectorAll('[data-campo]').forEach(i=>i.oninput=()=>{ E.campos[i.dataset.campo]=i.value; redibujarBase(); programarGuardado(); });
 $('#tipo').onchange=async e=>{ const t=e.target.value; await iniciarLienzoTipo(t); };
 async function iniciarLienzoTipo(t){ const viejo=L; if(viejo){ E.capas[viejo.tipo]={ c:await new Promise(r=>viejo.capa.toBlob(r,'image/png')), p:await new Promise(r=>viejo.pres.toBlob(r,'image/png')) }; } L=null; E.tipo=t; panel(); await iniciarLienzo(t); programarGuardado(); }
+let _cambiando=false;
+document.querySelectorAll('.idioma button').forEach(bt=>bt.onclick=async()=>{ if(bt.dataset.lang===LANG || _cambiando) return; _cambiando=true; LANG=bt.dataset.lang;
+  try{ localStorage.setItem('esqueletor_idioma', LANG); }catch(e){}
+  aplicarIdioma(); try{ await iniciarLienzoTipo(E.tipo); } finally { _cambiando=false; } });
+aplicarIdioma();
 (async()=>{
   const b=await DB.get('borrador');
   if(b){ Object.assign(E,{tipo:b.tipo||'adulto', campos:b.campos||{}, dientes:b.dientes||{}, conteos:b.conteos||{}, cm:b.cm||{}, capas:b.capas||{}});
     document.querySelectorAll('[data-campo]').forEach(i=>i.value=E.campos[i.dataset.campo]||''); }
   $('#tipo').value=E.tipo; panel(); await iniciarLienzo(E.tipo);
-  if(b) toast('Se recuperó el borrador guardado en este navegador.');
+  if(b) toast(t('t_recuperado'));
 })();
 window.addEventListener('pagehide', ()=>{ guardarBorrador(); });
 </script>
