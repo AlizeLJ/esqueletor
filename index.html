@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esqueletor</title>
+<meta name="description" content="Esqueletor, de Alizé Lacoste Jeanson: llenado digital de cédulas de conservación del esqueleto (adulto, subadulto, perinatal y huesos sin individualización).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a5a36'/%3E%3Cpath d='M20 18a6 6 0 1 1 8 8l8 12a6 6 0 1 1 8 8 6 6 0 1 1-8-8L28 26a6 6 0 1 1-8-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f8f4ed;--panel:#fffdf9;--panel2:#f1ebe1;--ink:#2b241d;--muted:#7a6c5d;--line:#ddd2c2;--accent:#8a5a36;--accent-ink:#fff;--warn:#b0641e;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:22px;letter-spacing:.5px}
+header.top .por{color:var(--muted)}
+main{max-width:1400px;margin:0 auto;padding:14px 16px 40px}
+h2{font-size:16px;margin:0 0 8px}
+fieldset{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 12px;padding:10px 12px}
+legend{font-weight:600;padding:0 4px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px}
+.campos label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+input,select,button{font:inherit;color:var(--ink)}
+input[type=text],select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff;width:100%}
+button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);gap:14px;align-items:start}
+@media (max-width:900px){#wrap{grid-template-columns:1fr}}
+#wrap>div{min-width:0}
+#wrap>div:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+@media (max-width:900px){#wrap>div:last-child{order:-1;position:static;max-height:none;overflow:visible}}
+@media (max-width:560px){.tooth{width:27px;height:34px}.odo .r{gap:2px}}
+.herr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.herr .grupo{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.herr .grupo button{border:none;border-radius:0}
+.herr .grupo button+button{border-left:1px solid var(--line)}
+.herr button.on{background:var(--accent);color:var(--accent-ink)}
+.herr input[type=range]{width:100px}
+.herr input[type=color]{width:34px;padding:0;height:28px;border:1px solid var(--line);border-radius:6px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.leyCed{font-size:12px;margin:2px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
+.leyCed>b{grid-column:1/-1}
+.leyCed span{display:inline-flex;align-items:center;gap:4px}
+.sw{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:16px;border:1px solid #000;background:#fff;color:#000;font:700 11px/1 system-ui,sans-serif}
+.lienzo{position:relative;border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}
+.lienzo canvas{display:block;width:100%;height:auto}
+.lienzo canvas.capa{position:absolute;inset:0;mix-blend-mode:multiply;touch-action:none;cursor:crosshair}
+.muted{color:var(--muted)}
+.ayuda{font-size:12px;color:var(--muted);margin:0 0 6px}
+.odo{display:grid;gap:3px;margin:4px 0 10px;overflow-x:auto}
+.odo .r{display:flex;gap:3px;justify-content:safe center;flex-wrap:nowrap;min-width:max-content}
+.odo .r .mid{width:10px;flex:none}
+.tooth{width:34px;height:38px;flex:none;padding:0;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.tooth small{font-size:10px;color:var(--muted)}
+.tooth.e0{background:#2b241d;color:#fff}.tooth.e0 small{color:#ddd}
+.tooth.e1{background:repeating-linear-gradient(45deg,#cfc6b8 0 2px,#fff 2px 5px)}
+.tooth.e2{background:#fbe9c4}.tooth.e3{background:#f2c4c4}.tooth.e4{background:#e8d9f2}.tooth.e5{background:#d6e2f3}.tooth.e6{background:#d6f0e0}.tooth.e7{background:#eee}
+table.cont{border-collapse:collapse;font-size:12px}
+table.cont th,table.cont td{padding:2px 3px;text-align:center}
+table.cont input{width:44px;padding:3px;border:1px solid var(--line);border-radius:4px;text-align:center}
+table.cmd input{width:34px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.creditos{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+#imprimir{display:none}
+@media print{
+  @page{size:letter portrait;margin:8mm}
+  html,body{background:#fff}
+  body>*:not(#imprimir){display:none!important}
+  #imprimir{display:block}
+  /* cada hoja cabe completa en una página carta (215.9 × 279.4 mm menos márgenes) */
+  #imprimir img{display:block;width:auto;height:auto;max-width:199mm;max-height:261mm;margin:0 auto;page-break-after:always;break-after:page}
+  #imprimir img:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1>Esqueletor</h1><span class="por">de Alizé Lacoste Jeanson · cédulas digitales de conservación del esqueleto</span></header>
+<main>
+  <fieldset>
+    <legend>Datos de la cédula</legend>
+    <div class="campos">
+      <label>Tipo de cédula<select id="tipo">
+        <option value="adulto">esqueleto adulto</option>
+        <option value="infante">esqueleto subadulto</option>
+        <option value="perinatal">esqueleto perinatal</option>
+        <option value="mezclado">huesos sin individualización</option></select></label>
+      <label>Proyecto / operación<input type="text" data-campo="proyecto"></label>
+      <label>Temporada / fecha<input type="text" data-campo="temporada"></label>
+      <label>Sector / estructura<input type="text" data-campo="sector"></label>
+      <label>Contexto<input type="text" data-campo="contexto"></label>
+      <label>Clave individual (letra)<input type="text" data-campo="clave"></label>
+    </div>
+  </fieldset>
+
+  <div id="wrap">
+    <div>
+      <h2>Huesos</h2>
+      <div class="herr">
+        <span class="grupo" id="gHerr"><button data-h="rellenar" class="on" title="pinta el hueso completo con un clic">🪣 rellenar hueso</button><button data-h="pincel" title="pinta sólo la parte que recorras">✎ pincel</button><button data-h="borrar" title="borra donde pases">⌫ borrador</button><button data-h="vaciar" title="borra el hueso completo con un clic">✕ vaciar hueso</button></span>
+        <span class="grupo" id="gEstilo"><button data-e="solido" class="on"><span class="sw" style="background:#000"></span> presente</button><button data-e="diag"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> ubicación insegura</button><button data-e="cruz"><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> fragmentada / erosionada</button></span>
+      </div>
+      <div class="herr">
+        <label class="chk" title="el color no sale del contorno negro del hueso donde empiezas"><input type="checkbox" id="hContorno" checked> respetar contornos</label>
+        <label class="chk">color <input type="color" id="hColor" value="#000000"></label>
+        <label class="chk">grosor <input type="range" id="hTam" min="2" max="60" value="16"></label>
+        <button id="hDeshacer">↶ deshacer</button>
+        <button id="hLimpiar">limpiar dibujo</button>
+      </div>
+      <div class="leyCed"><b>Leyenda de los huesos:</b><span><span class="sw" style="background:#000"></span> parte presente / ubicación precisa</span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)"></span> parte presente / ubicación exacta insegura</span><span><span class="sw" style="background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#000 0 1px,#fff 1px 4px)"></span> parte fragmentada o erosionada</span></div>
+      <p class="ayuda">Haz clic dentro de un hueso (con ratón, lápiz o dedo): el color no sale de su contorno negro. «Rellenar hueso» lo pinta completo; «pincel» pinta sólo lo que recorras (por ejemplo, un tercio de la diáfisis). Las casillas de dientes y de conteos se llenan desde el panel de la derecha.</p>
+      <div class="lienzo" id="lienzo"><canvas id="cBase"></canvas><canvas id="cCapa" class="capa"></canvas></div>
+    </div>
+    <div>
+      <div id="panelDientes"></div>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <button class="pri" id="bPNG">⬇ Descargar imagen (PNG)</button>
+    <button id="bPDF">🖨 Imprimir / guardar como PDF</button>
+    <button id="bNueva">Nueva cédula</button>
+  </div>
+  <p class="ayuda">Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.</p>
+  <div class="creditos">
+    <b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.
+  </div>
+</main>
+<div id="imprimir"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const MAPA={"adulto":{"r":0,"dientes":{"11":[541,288],"12":[521,288],"13":[500,289],"14":[477,288],"15":[451,288],"16":[421,288],"17":[388,288],"18":[355,288],"21":[560,288],"22":[580,288],"23":[601,289],"24":[624,288],"25":[650,288],"26":[680,288],"27":[713,288],"28":[745,288],"31":[560,317],"32":[580,317],"33":[601,315],"34":[624,317],"35":[650,317],"36":[680,317],"37":[713,317],"38":[745,317],"41":[541,317],"42":[521,317],"43":[500,315],"44":[477,317],"45":[451,317],"46":[421,317],"47":[388,317],"48":[355,317]}},"infante":{"r":0,"dientes":{"11":[717,286],"12":[701,286],"13":[683,287],"14":[664,286],"15":[642,286],"16":[617,286],"17":[590,286],"18":[563,286],"21":[733,286],"22":[749,286],"23":[766,287],"24":[786,286],"25":[808,286],"26":[832,286],"27":[860,286],"28":[887,286],"31":[733,309],"32":[749,309],"33":[766,308],"34":[786,309],"35":[808,309],"36":[832,309],"37":[860,309],"38":[887,309],"41":[717,309],"42":[701,309],"43":[683,308],"44":[664,309],"45":[642,309],"46":[617,309],"47":[590,309],"48":[563,309],"51":[717,341],"52":[701,341],"53":[683,342],"54":[664,341],"55":[645,341],"61":[733,341],"62":[749,341],"63":[766,342],"64":[786,341],"65":[805,341],"71":[733,363],"72":[749,363],"73":[766,362],"74":[786,363],"75":[805,363],"81":[717,363],"82":[701,363],"83":[683,362],"84":[664,363],"85":[645,363]}},"perinatal":{"r":0,"dientes":{"55":[847,1246],"54":[890,1246],"53":[933,1249],"52":[972,1246],"51":[1008,1246],"61":[1044,1246],"62":[1079,1246],"63":[1119,1249],"64":[1162,1246],"65":[1205,1246],"85":[847,1295],"84":[890,1295],"83":[933,1294],"82":[972,1295],"81":[1008,1295],"71":[1044,1295],"72":[1079,1295],"73":[1119,1294],"74":[1162,1295],"75":[1205,1295]},"conteos":{"cervicales arcos der":[968,2500],"cervicales cuerpos":[1069,2500],"cervicales arcos izq":[1170,2500],"torácicas arcos der":[968,2542],"torácicas cuerpos":[1069,2541],"torácicas arcos izq":[1170,2541],"lumbares arcos der":[968,2583],"lumbares cuerpos":[1069,2583],"lumbares arcos izq":[1170,2583],"sacro alas der":[870,2714],"sacro arcos der":[950,2714],"sacro cuerpos":[1040,2714],"sacro arcos izq":[1131,2714],"sacro alas izq":[1212,2714],"costillas der":[1026,2815],"costillas izq":[1105,2815]}}};
+const VERSION='6'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
+const ARCHIVO=Object.fromEntries(['adulto','infante','perinatal','mezclado'].map(k=>[k,`${k}.png?v=${VERSION}`]));
+const TITULO={adulto:'ESQUELETO ADULTO',infante:'ESQUELETO SUBADULTO',perinatal:'ESQUELETO PERINATAL',mezclado:'HUESOS SIN INDIVIDUALIZACIÓN'};
+const NOMBRE_ARCHIVO={adulto:'adulto',infante:'subadulto',perinatal:'perinatal',mezclado:'sin_individualizacion'};
+// créditos al pie de cada cédula: [x centro, y de la 1.ª línea, tamaño de letra] (px de la plantilla) y texto del dibujo
+// créditos en vertical, del lado derecho: [x de la 1.ª línea, y del centro, tamaño de letra] por hoja (px de la plantilla)
+const CREDITO={adulto:[[1236,824,13]],infante:[[1236,825,13]],perinatal:[[2070,1462,21]],mezclado:[[1186,1150,12],[1186,2870,12]]};
+// leyenda del lado izquierdo: [x, y, ancho] (px de la plantilla); en huesos sin individualización ya viene en la ficha
+const LEYENDA={adulto:[22,640,285],infante:[22,600,390],perinatal:[30,1180,410]};
+const AUTORES={
+  adulto:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.",
+  infante:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por P. Courtaud, H. Duday y M. Guillon.",
+  perinatal:"Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por A. M. Tillier y H. Duday.",
+  mezclado:"Ficha elaborada por P. Courtaud, a partir de D. Bonnissent."};
+const CREDITO_TXT='Digitalización: Alizé Lacoste Jeanson (Esqueletor)';
+const ESTADOS=[['presente in situ','■'],['aislado de identificación segura','▨'],['aislado de identificación insegura','?'],['perdido ante mortem','X'],['agenesia','A'],['germen presente in situ','I'],['germen aislado de identificación segura','L'],['germen aislado de identificación insegura','•']];
+const ABR=Object.fromEntries(ESTADOS);
+const FDI_P=[[18,17,16,15,14,13,12,11,0,21,22,23,24,25,26,27,28],[48,47,46,45,44,43,42,41,0,31,32,33,34,35,36,37,38]];
+const FDI_D=[[55,54,53,52,51,0,61,62,63,64,65],[85,84,83,82,81,0,71,72,73,74,75]];
+// huesos sin individualización: casillas «n.º» de dientes y encabezado de la plantilla
+const CM_DX=[675.5,706.5,738,769.5,800.5,831.5,863.5,894.5,925.5,957,988.5,1019.5,1050.5,1082.5,1113.5,1144.5];
+const CM_FDI_SUP=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28], CM_FDI_INF=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+const CM_P2=1767;
+const CONTEOS_PERI=[['cervicales',['','arcos der','cuerpos','arcos izq','']],['torácicas',['','arcos der','cuerpos','arcos izq','']],['lumbares',['','arcos der','cuerpos','arcos izq','']],['sacro',['alas der','arcos der','cuerpos','arcos izq','alas izq']]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _tt; const toast=m=>{ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('on'),3500); };
+function nombreDiente(fdi, modo){
+  fdi=Number(fdi); const c=Math.floor(fdi/10), t=fdi%10, dec=c>=5, sup=[1,2,5,6].includes(c), der=[1,4,5,8].includes(c);
+  const base = dec ? ['','i1','i2','c','m1','m2'][t] : ['','I1','I2','C','P1','P2','M1','M2','M3'][t];
+  const letra=base.replace(/\d/,''), num=base.replace(/\D/,'');
+  if(modo==='corto') return letra + (num ? (sup?{1:'¹',2:'²',3:'³'}[num]:{1:'₁',2:'₂',3:'₃'}[num]) : '');
+  return `${base} ${sup?'sup':'inf'} ${der?'der':'izq'}`;
+}
+
+/* ---------- borrador: IndexedDB (se queda en este navegador) ---------- */
+const DB={ db:null,
+  async abrir(){ if(this.db) return this.db; return this.db=await new Promise((res,rej)=>{ const r=indexedDB.open('esqueletor',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  async get(k){ try{ const d=await this.abrir(); return await new Promise(res=>{ const r=d.transaction('kv').objectStore('kv').get(k); r.onsuccess=()=>res(r.result); r.onerror=()=>res(undefined); }); }catch(e){ return undefined; } },
+  async set(k,v){ try{ const d=await this.abrir(); await new Promise(res=>{ const t=d.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=res; t.onerror=res; }); }catch(e){} },
+  async del(k){ try{ const d=await this.abrir(); await new Promise(res=>{ const t=d.transaction('kv','readwrite'); t.objectStore('kv').delete(k); t.oncomplete=res; t.onerror=res; }); }catch(e){} } };
+
+const E={ tipo:'adulto', campos:{}, dientes:{}, conteos:{}, cm:{}, capas:{} }; // capas[tipo] = {c: Blob, p: Blob}
+let L=null; // lienzo actual
+let _guardarT=null;
+function programarGuardado(){ clearTimeout(_guardarT); _guardarT=setTimeout(guardarBorrador, 1200); }
+async function guardarBorrador(){
+  if(L){ E.capas[E.tipo]={ c:await new Promise(r=>L.capa.toBlob(r,'image/png')), p:await new Promise(r=>L.pres.toBlob(r,'image/png')) }; }
+  await DB.set('borrador', {tipo:E.tipo, campos:E.campos, dientes:E.dientes, conteos:E.conteos, cm:E.cm, capas:E.capas});
+}
+const cargarImagen=src=>new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=typeof src==='string'?src:URL.createObjectURL(src); });
+
+/* ---------- encabezado y crédito dibujados sobre la plantilla ---------- */
+function linea(cx, txt, x, y, ancho, tam, negrita){
+  cx.font=`${negrita?'bold ':''}${tam}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  let t=String(txt); if(cx.measureText(t).width>ancho){ while(t.length>1 && cx.measureText(t+'…').width>ancho) t=t.slice(0,-1); t+='…'; }
+  cx.fillText(t,x,y); return cx.measureText(t).width;
+}
+function dibujarEncabezado(cx, tipo, W, H){
+  const c=E.campos, u=W/1274;
+  cx.save(); cx.fillStyle='#000'; cx.textBaseline='alphabetic';
+  if(tipo==='mezclado'){ // números de dientes en las casillas «n.º»
+    cx.save(); cx.fillStyle='#1a3d8f'; cx.textAlign='center'; cx.textBaseline='middle'; cx.font='bold 16px system-ui, sans-serif';
+    CM_FDI_SUP.forEach((d,j)=>{ const n=E.cm['diente '+d]; if(n!=null&&n!=='') cx.fillText(String(n), CM_DX[j], 642); });
+    CM_FDI_INF.forEach((d,j)=>{ const n=E.cm['diente '+d]; if(n!=null&&n!=='') cx.fillText(String(n), CM_DX[j], 741); });
+    cx.restore();
+  }
+  {
+    cx.textAlign='center'; linea(cx, TITULO[tipo], W/2, 62*u, W*0.8, Math.round(30*u), true);
+    cx.textAlign='left';
+    const campo=(et, val, x, y, ancho)=>{ cx.fillStyle='#555'; const w=linea(cx, et+': ', x, y, ancho, Math.round(17*u));
+      cx.fillStyle='#000'; if(val && String(val).trim()) linea(cx, String(val).trim(), x+w, y, ancho-w, Math.round(18*u), true);
+      else { cx.strokeStyle='#999'; cx.lineWidth=Math.max(1,u); cx.beginPath(); cx.moveTo(x+w, y+3*u); cx.lineTo(x+ancho-10*u, y+3*u); cx.stroke(); } };
+    campo('Proyecto / operación', c.proyecto, 70*u, 112*u, 640*u);
+    campo('Temporada / fecha', c.temporada, 730*u, 112*u, 480*u);
+    campo('Sector / estructura', c.sector, 70*u, 152*u, 450*u);
+    campo('Contexto', c.contexto, 540*u, 152*u, 380*u);
+    campo('Clave individual', c.clave, 940*u, 152*u, 270*u);
+  }
+  // leyenda del lado izquierdo
+  if(LEYENDA[tipo]){ const [lx,ly,ancho]=LEYENDA[tipo], f=Math.round(13*u), lh=f*1.25, sw=22*u, sh=15*u;
+    let y=ly;
+    const muestra=(x,yc,tipoM,txt)=>{ cx.save(); cx.fillStyle='#fff'; cx.fillRect(x,yc-sh/2,sw,sh); cx.beginPath(); cx.rect(x,yc-sh/2,sw,sh); cx.clip(); cx.strokeStyle='#000';
+      if(tipoM==='solido'){ cx.fillStyle='#000'; cx.fillRect(x,yc-sh/2,sw,sh); }
+      else if(tipoM==='diag'||tipoM==='cruz'){ cx.lineWidth=Math.max(1,1.1*u); for(let k=-sh;k<sw+sh;k+=5*u){ cx.beginPath(); cx.moveTo(x+k,yc+sh/2); cx.lineTo(x+k+sh,yc-sh/2); cx.stroke(); if(tipoM==='cruz'){ cx.beginPath(); cx.moveTo(x+k,yc-sh/2); cx.lineTo(x+k+sh,yc+sh/2); cx.stroke(); } } }
+      else if(txt){ cx.fillStyle='#000'; cx.font=`bold ${f}px system-ui, sans-serif`; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(txt,x+sw/2,yc+1); }
+      cx.restore(); cx.strokeStyle='#000'; cx.lineWidth=Math.max(1,1.2*u); cx.strokeRect(x,yc-sh/2,sw,sh); };
+    const lineas=(t,w)=>{ cx.font=`${f}px system-ui, sans-serif`; const out=[]; let l=''; for(const p of t.split(' ')){ const n=l?l+' '+p:p; if(cx.measureText(n).width>w && l){ out.push(l); l=p; } else l=n; } if(l) out.push(l); return out; };
+    const item=(tipoM,txt,et)=>{ const ls=lineas(et, ancho-sw-8*u); muestra(lx, y+lh/2, tipoM, txt);
+      cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`${f}px system-ui, sans-serif`; ls.forEach((t,k)=>cx.fillText(t, lx+sw+8*u, y+lh/2+k*lh+1)); y+=ls.length*lh+6*u; };
+    const titulo=t=>{ cx.fillStyle='#000'; cx.textAlign='left'; cx.textBaseline='middle'; cx.font=`bold ${f}px system-ui, sans-serif`; cx.fillText(t, lx, y+lh/2); y+=lh+5*u; };
+    titulo('Leyenda'); y+=2*u; titulo('Huesos:');
+    item('solido','','parte presente / ubicación precisa'); item('diag','','parte presente / ubicación exacta insegura'); item('cruz','','parte fragmentada o erosionada');
+    y+=8*u; titulo('Dientes:');
+    ESTADOS.forEach(([e,m])=>item(m==='■'?'solido':m==='▨'?'diag':'txt', m==='■'||m==='▨'?'':m, e));
+  }
+  // créditos en vertical, del lado derecho (como en la ficha original de contextos mezclados)
+  for(const [x,yc,t] of CREDITO[tipo]){ cx.save(); cx.translate(x,yc); cx.rotate(-Math.PI/2); cx.fillStyle='#555'; cx.textAlign='center'; cx.textBaseline='middle';
+    cx.font=`italic ${t}px system-ui, sans-serif`; cx.fillText(AUTORES[tipo],0,0); cx.fillText(CREDITO_TXT,0,t*1.45); cx.restore(); }
+  cx.restore();
+}
+function redibujarBase(){ if(!L) return; const {bctx,img,W,H}=L; bctx.fillStyle='#fff'; bctx.fillRect(0,0,W,H); bctx.drawImage(img,0,0); dibujarEncabezado(bctx, L.tipo, W, H); }
+
+/* ---------- lienzo (mismo sistema de llenado que la base de datos) ---------- */
+async function iniciarLienzo(tipo){
+  if(L){ E.capas[L.tipo]={ c:await new Promise(r=>L.capa.toBlob(r,'image/png')), p:await new Promise(r=>L.pres.toBlob(r,'image/png')) }; }
+  const base=$('#cBase'), capa=$('#cCapa');
+  let img; try{ img=await cargarImagen(ARCHIVO[tipo]); }catch(e){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p style="padding:20px">No se pudo cargar la plantilla ${esc(ARCHIVO[tipo])}.</p>`); return; }
+  const W=img.naturalWidth, H=img.naturalHeight;
+  base.width=capa.width=W; base.height=capa.height=H;
+  const bctx=base.getContext('2d'); const ctx=capa.getContext('2d', {willReadFrequently:true});
+  // paredes = líneas oscuras de la plantilla (sin el encabezado escrito)
+  const tmp=document.createElement('canvas'); tmp.width=W; tmp.height=H; const tc0=tmp.getContext('2d', {willReadFrequently:true}); tc0.fillStyle='#fff'; tc0.fillRect(0,0,W,H); tc0.drawImage(img,0,0);
+  const px=tc0.getImageData(0,0,W,H).data, pared=new Uint8Array(W*H);
+  for(let i=0,j=0;i<W*H;i++,j+=4){ pared[i]=(px[j]*299+px[j+1]*587+px[j+2]*114)/1000<200?1:0; }
+  const pres=document.createElement('canvas'); pres.width=W; pres.height=H; const pctx=pres.getContext('2d', {willReadFrequently:true});
+  const prev=E.capas[tipo];
+  if(prev && prev.c){ try{ ctx.drawImage(await cargarImagen(prev.c),0,0); }catch(e){} }
+  if(prev && prev.p){ try{ pctx.drawImage(await cargarImagen(prev.p),0,0); }catch(e){} }
+  const pila=[];
+  L={tipo, W, H, img, bctx, ctx, capa, pres, pctx};
+  redibujarBase();
+  const LIMITE=W*H*0.06, paredesR={0:pared};
+  function paredR(r){
+    if(paredesR[r]) return paredesR[r];
+    const h=new Uint8Array(W*H), v=new Uint8Array(W*H);
+    for(let y=0;y<H;y++){ const o=y*W; for(let x=0;x<W;x++){ let on=0; for(let d=-r;d<=r&&!on;d++){ const xx=x+d; if(xx>=0&&xx<W&&pared[o+xx]) on=1; } h[o+x]=on; } }
+    for(let x=0;x<W;x++) for(let y=0;y<H;y++){ let on=0; for(let d=-r;d<=r&&!on;d++){ const yy=y+d; if(yy>=0&&yy<H&&h[yy*W+x]) on=1; } v[y*W+x]=on; }
+    return paredesR[r]=v;
+  }
+  function inundar(P, x0, y0){
+    let semilla=-1;
+    for(let r=0;r<=6 && semilla<0;r++) for(let dy=-r;dy<=r && semilla<0;dy++) for(let dx=-r;dx<=r;dx++){ const x=x0+dx,y=y0+dy; if(x>=0&&y>=0&&x<W&&y<H&&!P[y*W+x]){ semilla=y*W+x; break; } }
+    if(semilla<0) return null;
+    const vis=new Uint8Array(W*H), st=[semilla]; vis[semilla]=1; let n=0, minx=W, miny=H, maxx=0, maxy=0;
+    while(st.length){ const i=st.pop(); if(++n>LIMITE) return null;
+      const x=i%W, y=(i-x)/W; if(x<minx)minx=x; if(x>maxx)maxx=x; if(y<miny)miny=y; if(y>maxy)maxy=y;
+      if(x>0&&!vis[i-1]&&!P[i-1]){vis[i-1]=1;st.push(i-1);} if(x<W-1&&!vis[i+1]&&!P[i+1]){vis[i+1]=1;st.push(i+1);}
+      if(y>0&&!vis[i-W]&&!P[i-W]){vis[i-W]=1;st.push(i-W);} if(y<H-1&&!vis[i+W]&&!P[i+W]){vis[i+W]=1;st.push(i+W);} }
+    return {vis,minx,miny,maxx,maxy};
+  }
+  function region(x0,y0){
+    x0=Math.round(x0); y0=Math.round(y0); let f=null, r=0;
+    for(r of [0,1,2,3]){ f=inundar(paredR(r), x0, y0); if(f) break; }
+    if(!f) return null;
+    const g=r+2, bx=Math.max(0,f.minx-g), by=Math.max(0,f.miny-g), bw=Math.min(W,f.maxx+g+1)-bx, bh=Math.min(H,f.maxy+g+1)-by;
+    const m=document.createElement('canvas'); m.width=bw; m.height=bh; const mc=m.getContext('2d'); const id=mc.createImageData(bw,bh);
+    for(let y=by;y<by+bh;y++) for(let x=bx;x<bx+bw;x++){ let on=false;
+      for(let dy=-g;dy<=g&&!on;dy++) for(let dx=-g;dx<=g;dx++){ const xx=x+dx, yy=y+dy; if(xx>=0&&yy>=0&&xx<W&&yy<H&&f.vis[yy*W+xx]){ on=true; break; } }
+      if(on) id.data[((y-by)*bw+(x-bx))*4+3]=255; }
+    mc.putImageData(id,0,0);
+    return {bx,by,bw,bh,mask:m};
+  }
+  const T=Math.max(8, Math.round(W/90));
+  function relleno(c, estilo, color){
+    if(estilo==='solido') return color;
+    const t=document.createElement('canvas'); t.width=t.height=T; const tc=t.getContext('2d'); tc.strokeStyle=color;
+    if(estilo==='diag'){ tc.lineWidth=T*0.22; tc.lineCap='square'; for(const k of [-1,0,1]){ tc.beginPath(); tc.moveTo(k*T,T); tc.lineTo(k*T+T,0); tc.stroke(); } }
+    else { tc.lineWidth=T*0.18; tc.lineCap='square'; for(const k of [-1,0,1]){ tc.beginPath(); tc.moveTo(k*T,T); tc.lineTo(k*T+T,0); tc.stroke(); tc.beginPath(); tc.moveTo(k*T,0); tc.lineTo(k*T+T,T); tc.stroke(); } }
+    return c.createPattern(t,'repeat');
+  }
+  let herr=document.querySelector('#gHerr button.on').dataset.h, estilo=document.querySelector('#gEstilo button.on').dataset.e, dib=false, ult=null, R=null, snap=null, psnap=null, forma=null, fctx=null;
+  const sel=(g,attr,v)=>document.querySelectorAll(`#${g} button`).forEach(b=>b.classList.toggle('on', b.dataset[attr]===v));
+  document.querySelectorAll('#gHerr button').forEach(b=>b.onclick=()=>{ herr=b.dataset.h; sel('gHerr','h',herr); });
+  document.querySelectorAll('#gEstilo button').forEach(b=>b.onclick=()=>{ estilo=b.dataset.e; sel('gEstilo','e',estilo); if(herr==='borrar'||herr==='vaciar'){ herr='rellenar'; sel('gHerr','h',herr); } });
+  const pt=e=>{ const r=capa.getBoundingClientRect(); return [(e.clientX-r.left)*W/r.width, (e.clientY-r.top)*H/r.height]; };
+  function componer(){
+    const {bx,by,bw,bh,mask}=R;
+    const t=document.createElement('canvas'); t.width=bw; t.height=bh; const tc=t.getContext('2d');
+    tc.drawImage(forma,0,0); if(mask){ tc.globalCompositeOperation='destination-in'; tc.drawImage(mask,0,0); }
+    ctx.clearRect(bx,by,bw,bh); ctx.drawImage(snap,bx,by);
+    ctx.globalCompositeOperation='destination-out'; ctx.drawImage(t,bx,by); ctx.globalCompositeOperation='source-over';
+    pctx.clearRect(bx,by,bw,bh); pctx.drawImage(psnap,bx,by);
+    pctx.globalCompositeOperation='destination-out'; pctx.drawImage(t,bx,by); pctx.globalCompositeOperation='source-over';
+    if(herr!=='borrar' && herr!=='vaciar'){ pctx.drawImage(t,bx,by); tc.globalCompositeOperation='source-in'; tc.setTransform(1,0,0,1,-bx,-by); tc.fillStyle=relleno(tc, estilo, $('#hColor').value); tc.fillRect(bx,by,bw,bh); ctx.drawImage(t,bx,by); }
+  }
+  const segmento=(a,b)=>{ fctx.lineWidth=Number($('#hTam').value)*W/1000*1.6; fctx.lineCap=fctx.lineJoin='round'; fctx.beginPath(); fctx.moveTo(a[0],a[1]); fctx.lineTo(b[0]+0.01,b[1]); fctx.stroke(); };
+  function guardarPaso(){ pila.push({c:ctx.getImageData(0,0,W,H), p:pctx.getImageData(0,0,W,H)}); if(pila.length>8) pila.shift(); }
+  // casillas que se llenan desde el panel (dientes, conteos): no se pintan a mano
+  const M=MAPA[tipo]||{dientes:{},conteos:{}};
+  const cacheDiente={};
+  function regionesDiente(fdi){
+    if(cacheDiente[fdi]) return cacheDiente[fdi];
+    const c=M.dientes?.[fdi]; if(!c) return null; const out=[], vistos=new Set();
+    for(const [dx,dy] of [[0,0],[-4,-4],[4,4],[-4,4],[4,-4]]){ const Rg=region(c[0]+dx,c[1]+dy); if(!Rg) continue; const k=Rg.bx+','+Rg.by+','+Rg.bw+','+Rg.bh; if(!vistos.has(k)){ vistos.add(k); out.push(Rg); } }
+    return cacheDiente[fdi]=out;
+  }
+  function pintarDientes(){
+    for(const fdi of Object.keys(M.dientes||{})){
+      const rs=regionesDiente(fdi); if(!rs||!rs.length) continue;
+      const bx=Math.min(...rs.map(r=>r.bx)), by=Math.min(...rs.map(r=>r.by)), bx2=Math.max(...rs.map(r=>r.bx+r.bw)), by2=Math.max(...rs.map(r=>r.by+r.bh));
+      for(const Rg of rs){ ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.drawImage(Rg.mask,Rg.bx,Rg.by); ctx.restore(); }
+      const marca=E.dientes[fdi]?ABR[E.dientes[fdi]]:'';
+      if(marca==='■'||marca==='▨'){ for(const Rg of rs){ const t=document.createElement('canvas'); t.width=Rg.bw; t.height=Rg.bh; const tc=t.getContext('2d'); tc.drawImage(Rg.mask,0,0); tc.globalCompositeOperation='source-in'; tc.fillStyle=marca==='■'?'#000':relleno(tc,'diag','#000'); tc.fillRect(0,0,Rg.bw,Rg.bh); ctx.drawImage(t,Rg.bx,Rg.by); } }
+      else if(marca){ ctx.save(); ctx.fillStyle='#000'; ctx.font=`bold ${Math.round((by2-by)*0.72)}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(marca,(bx+bx2)/2,(by+by2)/2+1); ctx.restore(); }
+    }
+  }
+  function pintarConteos(){
+    for(const [k,[x,y]] of Object.entries(M.conteos||{})){
+      const Rg=region(x,y); if(!Rg) continue;
+      ctx.save(); ctx.globalCompositeOperation='destination-out'; ctx.drawImage(Rg.mask,Rg.bx,Rg.by); ctx.restore();
+      const v=E.conteos[k]; if(v!=null && v!==''){ ctx.save(); ctx.fillStyle='#000'; ctx.font=`bold ${Math.round(Rg.bh*0.75)}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(v),Rg.bx+Rg.bw/2,Rg.by+Rg.bh/2+1); ctx.restore(); }
+    }
+  }
+  const protegidas=[...Object.values(M.dientes||{}),...Object.values(M.conteos||{})].map(([x,y])=>region(x,y)).filter(Boolean);
+  if(tipo==='mezclado') [642,741].forEach(y=>CM_DX.forEach(x=>{ const Rg=region(x,y); if(Rg && Rg.bw<60 && Rg.bh<60) protegidas.push(Rg); }));
+  const enCasilla=(x,y)=>protegidas.some(Rg=>x>=Rg.bx&&y>=Rg.by&&x<Rg.bx+Rg.bw&&y<Rg.by+Rg.bh && Rg.mask.getContext('2d').getImageData(Math.floor(x-Rg.bx),Math.floor(y-Rg.by),1,1).data[3]>0);
+  capa.onpointerdown=e=>{
+    const p=pt(e);
+    if(enCasilla(p[0],p[1])){ toast(tipo==='mezclado'?'Esa casilla se llena con los números del panel de la derecha.':'Esa casilla se llena desde el panel de la derecha.'); return; }
+    if($('#hContorno').checked){ R=region(p[0],p[1]); if(!R){ toast('Haz clic dentro del contorno de un hueso.'); return; } }
+    else R={bx:0,by:0,bw:W,bh:H,mask:null};
+    guardarPaso();
+    snap=document.createElement('canvas'); snap.width=R.bw; snap.height=R.bh; snap.getContext('2d').drawImage(capa,R.bx,R.by,R.bw,R.bh,0,0,R.bw,R.bh);
+    psnap=document.createElement('canvas'); psnap.width=R.bw; psnap.height=R.bh; psnap.getContext('2d').drawImage(pres,R.bx,R.by,R.bw,R.bh,0,0,R.bw,R.bh);
+    forma=document.createElement('canvas'); forma.width=R.bw; forma.height=R.bh; fctx=forma.getContext('2d'); fctx.setTransform(1,0,0,1,-R.bx,-R.by); fctx.fillStyle=fctx.strokeStyle='#000';
+    if(herr==='rellenar' || herr==='vaciar'){ fctx.fillRect(R.bx,R.by,R.bw,R.bh); componer(); programarGuardado(); return; }
+    dib=true; capa.setPointerCapture(e.pointerId); ult=p; segmento(p,p); componer();
+  };
+  capa.onpointermove=e=>{ if(!dib) return; const p=pt(e); segmento(ult,p); ult=p; componer(); };
+  capa.onpointerup=capa.onpointercancel=()=>{ if(dib){ dib=false; if(!$('#hContorno').checked){ pintarDientes(); pintarConteos(); } programarGuardado(); } };
+  $('#hDeshacer').onclick=()=>{ const s=pila.pop(); if(s){ ctx.putImageData(s.c,0,0); pctx.putImageData(s.p,0,0); programarGuardado(); } else toast('No hay nada que deshacer.'); };
+  $('#hLimpiar').onclick=()=>{ if(!confirm('¿Borrar todo lo pintado en esta cédula?')) return; guardarPaso(); ctx.clearRect(0,0,W,H); pctx.clearRect(0,0,W,H); pintarDientes(); pintarConteos(); programarGuardado(); };
+  Object.assign(L,{pintarDientes, pintarConteos});
+  pintarDientes(); pintarConteos();
+}
+
+/* ---------- panel derecho: odontograma / conteos ---------- */
+function panel(){
+  const tipo=E.tipo, p=$('#panelDientes');
+  if(tipo==='mezclado'){
+    const inp=d=>`<input inputmode="numeric" data-cm="diente ${d}" value="${esc(E.cm['diente '+d]??'')}" title="${esc(nombreDiente(d))}">`;
+    p.innerHTML=`<h2>Dientes: número de piezas</h2>
+     <p class="ayuda">Cuántos dientes de cada tipo hay en el conjunto. Fila de arriba = superiores; fila de abajo = inferiores. Se escriben en las casillas «n.º» de la cédula.</p>
+     <div style="overflow-x:auto"><table class="cont cmd"><tr>${CM_FDI_SUP.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr>
+     <tr>${CM_FDI_SUP.map(d=>`<td>${inp(d)}</td>`).join('')}</tr><tr>${CM_FDI_INF.map(d=>`<td>${inp(d)}</td>`).join('')}</tr>
+     <tr>${CM_FDI_INF.map(d=>`<th title="${esc(nombreDiente(d))}">${nombreDiente(d,'corto')}</th>`).join('')}</tr></table></div>
+     <div class="muted" style="font-size:11px;display:flex;justify-content:space-between"><span>← derecho</span><span>izquierdo →</span></div>
+`;
+    p.querySelectorAll('[data-cm]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast('Escribe un número entero.'); i.value=E.cm[i.dataset.cm]??''; return; } if(v==='') delete E.cm[i.dataset.cm]; else E.cm[i.dataset.cm]=v; redibujarBase(); programarGuardado(); });
+    return;
+  }
+  const clsDiente=e=>{ const i=ESTADOS.findIndex(x=>x[0]===e); return e&&i>=0?'e'+i:''; };
+  const disponibles=new Set(Object.keys((MAPA[tipo]||{}).dientes||{}).map(Number));
+  const fila=arr=>`<div class="r">${arr.map(d=>d===0?'<span class="mid"></span>':`<button class="tooth ${clsDiente(E.dientes[d])}" data-d="${d}" title="${esc(nombreDiente(d))} (FDI ${d}) — ${esc(E.dientes[d]||'sin registrar')}"${disponibles.has(d)?'':' disabled style="opacity:.35"'}>${nombreDiente(d,'corto')}<small>${esc(E.dientes[d]?ABR[E.dientes[d]]:'')}</small></button>`).join('')}</div>`;
+  const lados=`<div class="r" style="font-size:11px;color:var(--muted)"><span style="flex:1;text-align:left">← derecho</span><span style="flex:1;text-align:right">izquierdo →</span></div>`;
+  const perm=[...disponibles].some(d=>d<50), dec=[...disponibles].some(d=>d>50);
+  p.innerHTML=`<h2>Dientes</h2>
+   <p class="ayuda">Elige el estado y haz clic en cada diente: la casilla de la cédula se llena con el código de la leyenda. I, C, P, M = permanentes; i, c, m = deciduos; número arriba (I¹) = superior, abajo (I₁) = inferior.</p>
+   <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">estado a aplicar: <select id="odoEstado" style="width:auto">${ESTADOS.map(([e])=>`<option>${esc(e)}</option>`).join('')}<option value="">(borrar)</option></select></div>
+   ${perm?`<div class="muted" style="font-size:12px">permanentes</div><div class="odo">${lados}${fila(FDI_P[0])}${fila(FDI_P[1])}</div>`:''}
+   ${dec?`<div class="muted" style="font-size:12px">deciduos</div><div class="odo">${lados}${fila(FDI_D[0])}${fila(FDI_D[1])}</div>`:''}
+   <div class="leyCed"><b>Leyenda de los dientes:</b>${ESTADOS.map(([e,m])=>`<span><span class="sw" style="${m==='■'?'background:#000':m==='▨'?'background:repeating-linear-gradient(45deg,#000 0 1px,#fff 1px 4px)':''}">${m==='■'||m==='▨'?'':esc(m)}</span> ${esc(e)}</span>`).join('')}</div>
+   ${tipo==='perinatal'?`<h2 style="margin-top:14px">Vértebras, sacro y costillas</h2><p class="ayuda">Número de elementos presentes; se escriben en la tabla de la cédula.</p>
+   <table class="cont"><tr><th></th><th>alas der.</th><th>arcos der.</th><th>cuerpos</th><th>arcos izq.</th><th>alas izq.</th></tr>
+   ${CONTEOS_PERI.map(([g,cs])=>`<tr><th style="text-align:left">${g}</th>${cs.map(c=>c?`<td><input inputmode="numeric" data-conteo="${g} ${c}" value="${esc(E.conteos[g+' '+c]??'')}"></td>`:'<td></td>').join('')}</tr>`).join('')}
+   <tr><th style="text-align:left">costillas</th><td></td><td><input inputmode="numeric" data-conteo="costillas der" value="${esc(E.conteos['costillas der']??'')}"></td><td></td><td><input inputmode="numeric" data-conteo="costillas izq" value="${esc(E.conteos['costillas izq']??'')}"></td><td></td></tr></table>`:''}`;
+  p.querySelectorAll('.tooth[data-d]').forEach(b=>b.onclick=()=>{
+    const e=$('#odoEstado').value, d=b.dataset.d; if((E.dientes[d]||'')===e) return;
+    if(e) E.dientes[d]=e; else delete E.dientes[d];
+    b.className='tooth '+clsDiente(e); b.title=`${nombreDiente(d)} (FDI ${d}) — ${e||'sin registrar'}`; b.querySelector('small').textContent=e?ABR[e]:'';
+    L?.pintarDientes(); programarGuardado(); });
+  p.querySelectorAll('[data-conteo]').forEach(i=>i.onchange=()=>{ const v=i.value.trim(); if(v!=='' && !/^\d+$/.test(v)){ toast('Escribe un número entero.'); i.value=E.conteos[i.dataset.conteo]??''; return; }
+    if(v==='') delete E.conteos[i.dataset.conteo]; else E.conteos[i.dataset.conteo]=v; L?.pintarConteos(); programarGuardado(); });
+}
+
+/* ---------- descargar / imprimir ---------- */
+function imagenFinal(){
+  const {W,H}=L; const c=document.createElement('canvas'); c.width=W; c.height=H; const cx=c.getContext('2d');
+  cx.fillStyle='#fff'; cx.fillRect(0,0,W,H); cx.drawImage($('#cBase'),0,0);
+  cx.globalCompositeOperation='multiply'; cx.drawImage(L.capa,0,0); cx.globalCompositeOperation='source-over';
+  return c;
+}
+const limpio=s=>String(s||'').trim().replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'');
+function nombreSalida(){ const c=E.campos; return ['cedula', NOMBRE_ARCHIVO[E.tipo], ...[c.proyecto,c.temporada,c.sector,c.contexto,c.clave].map(limpio).filter(Boolean)].join('_').slice(0,150); }
+$('#bPNG').onclick=()=>{ if(!L) return; imagenFinal().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nombreSalida()+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast('Imagen descargada.'); },'image/png'); };
+$('#bPDF').onclick=()=>{ if(!L) return; const c=imagenFinal(), out=$('#imprimir'); out.innerHTML='';
+  const paginas = L.tipo==='mezclado' ? [[0,CM_P2],[CM_P2,L.H-CM_P2]] : [[0,L.H]];
+  for(const [y,h] of paginas){ const p=document.createElement('canvas'); p.width=L.W; p.height=h; p.getContext('2d').drawImage(c,0,y,L.W,h,0,0,L.W,h); const i=new Image(); i.src=p.toDataURL('image/png'); i.style.width=Math.min(199, 261*L.W/h).toFixed(1)+'mm'; out.appendChild(i); } // cabe en una hoja carta
+  const titulo=document.title; document.title=nombreSalida(); setTimeout(()=>{ window.print(); document.title=titulo; }, 300); };
+$('#bNueva').onclick=async()=>{ if(!confirm('¿Empezar una cédula nueva? Se borra lo llenado en este navegador (descarga antes la imagen si la necesitas).')) return;
+  Object.assign(E,{campos:{}, dientes:{}, conteos:{}, cm:{}, capas:{}}); L=null; await DB.del('borrador');
+  document.querySelectorAll('[data-campo]').forEach(i=>i.value=''); panel(); await iniciarLienzo(E.tipo); toast('Cédula nueva.'); };
+
+/* ---------- inicio ---------- */
+document.querySelectorAll('[data-campo]').forEach(i=>i.oninput=()=>{ E.campos[i.dataset.campo]=i.value; redibujarBase(); programarGuardado(); });
+$('#tipo').onchange=async e=>{ const t=e.target.value; await iniciarLienzoTipo(t); };
+async function iniciarLienzoTipo(t){ const viejo=L; if(viejo){ E.capas[viejo.tipo]={ c:await new Promise(r=>viejo.capa.toBlob(r,'image/png')), p:await new Promise(r=>viejo.pres.toBlob(r,'image/png')) }; } L=null; E.tipo=t; panel(); await iniciarLienzo(t); programarGuardado(); }
+(async()=>{
+  const b=await DB.get('borrador');
+  if(b){ Object.assign(E,{tipo:b.tipo||'adulto', campos:b.campos||{}, dientes:b.dientes||{}, conteos:b.conteos||{}, cm:b.cm||{}, capas:b.capas||{}});
+    document.querySelectorAll('[data-campo]').forEach(i=>i.value=E.campos[i.dataset.campo]||''); }
+  $('#tipo').value=E.tipo; panel(); await iniciarLienzo(E.tipo);
+  if(b) toast('Se recuperó el borrador guardado en este navegador.');
+})();
+window.addEventListener('pagehide', ()=>{ guardarBorrador(); });
+</script>
+</body>
+</html>
