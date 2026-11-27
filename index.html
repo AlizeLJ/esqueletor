@@ -61,6 +61,10 @@ table.cont th,table.cont td{padding:2px 3px;text-align:center}
 table.cont input{width:44px;padding:3px;border:1px solid var(--line);border-radius:4px;text-align:center}
 table.cmd input{width:34px}
 .acciones{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cita{font-size:12px;color:var(--muted);margin-top:12px}
+.cita p{margin:4px 0 6px;color:var(--ink)}
+.cita a{color:var(--accent)}
+.cita button{font-size:12px;padding:3px 8px}
 .creditos{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:10px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 #toast.on{opacity:1}
@@ -131,6 +135,10 @@ table.cmd input{width:34px}
   <div class="creditos" data-th="creditos">
     <b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.
   </div>
+  <div class="cita"><b data-t="citaTit">Cómo citar</b>
+    <p id="citaTxt">Lacoste Jeanson, A. (2026). <i>Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette</i> (<span data-t="citaVer">Versión 1.0</span>) [<span data-t="citaTipo">Aplicación web</span>]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24597222" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24597222</a></p>
+    <button id="bCita" data-t="citaCopiar">Copiar la cita</button>
+  </div>
 </main>
 <div id="imprimir"></div>
 <div id="toast"></div>
@@ -166,6 +174,7 @@ const TXT={
   ayudaHuesos:'Haz clic dentro de un hueso (con ratón, lápiz o dedo): el color no sale de su contorno negro. «Rellenar hueso» lo pinta completo; «pincel» pinta sólo lo que recorras (por ejemplo, un tercio de la diáfisis). Las casillas de dientes y de conteos se llenan desde el panel de la derecha.',
   bPNG:'⬇ Descargar imagen (PNG)', bPDF:'🖨 Imprimir / guardar como PDF', bNueva:'Nueva cédula',
   notaBorrador:'Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.',
+  citaTit:'Cómo citar', citaVer:'Versión 1.0', citaTipo:'Aplicación web', citaCopiar:'Copiar la cita', t_citaCopiada:'Cita copiada.',
   creditos:'<b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.',
   // sobre la cédula
   tit_adulto:'ESQUELETO DE PERSONA ADULTA', tit_infante:'ESQUELETO DE PERSONA SUBADULTA', tit_perinatal:'ESQUELETO DE PERSONA PERINATAL', tit_mezclado:'HUESOS SIN INDIVIDUALIZACIÓN',
@@ -208,6 +217,7 @@ const TXT={
   ayudaHuesos:'Cliquez à l’intérieur d’un os (souris, stylet ou doigt) : la couleur ne dépasse pas son contour noir. « Remplir l’os » le colorie en entier ; « pinceau » ne colorie que ce que vous parcourez (par exemple, un tiers de la diaphyse). Les cases des dents et des décomptes se remplissent depuis le panneau de droite.',
   bPNG:'⬇ Télécharger l’image (PNG)', bPDF:'🖨 Imprimer / enregistrer en PDF', bNueva:'Nouvelle fiche',
   notaBorrador:'Tout reste dans ce navigateur : ce que vous remplissez est enregistré uniquement comme brouillon sur cet appareil (rien n’est envoyé à un serveur). Téléchargez l’image à la fin ; « Nouvelle fiche » efface le brouillon.',
+  citaTit:'Comment citer', citaVer:'Version 1.0', citaTipo:'Application web', citaCopiar:'Copier la citation', t_citaCopiada:'Citation copiée.',
   creditos:'<b>Esqueletor</b> — numérisation et programmation : Alizé Lacoste Jeanson. Dessins des fiches : squelettes adulte, immature et périnatal, d’après T. S. Constandse-Westermann et C. Meiklejohn (adulte modifié par M. Guillon, P. Sellier et P. Courtaud ; immature modifié par P. Courtaud, H. Duday et M. Guillon ; périnatal modifié par A. M. Tillier et H. Duday) ; ossements non individualisés : fiche élaborée par P. Courtaud, d’après D. Bonnissent.',
   tit_adulto:'SQUELETTE DE PERSONNE ADULTE', tit_infante:'SQUELETTE DE PERSONNE IMMATURE', tit_perinatal:'SQUELETTE DE PERSONNE PÉRINATALE', tit_mezclado:'OSSEMENTS NON INDIVIDUALISÉS',
   k_proyecto:'Projet / opération', k_temporada:'Campagne / date', k_sector:'Secteur / structure', k_contexto:'Contexte', k_clave:'Identifiant individuel',
@@ -583,6 +593,7 @@ $('#bNueva').onclick=async()=>{ if(!confirm(t('q_nueva'))) return;
 document.querySelectorAll('[data-campo]').forEach(i=>i.oninput=()=>{ E.campos[i.dataset.campo]=i.value; redibujarBase(); programarGuardado(); });
 $('#tipo').onchange=async e=>{ const t=e.target.value; await iniciarLienzoTipo(t); };
 async function iniciarLienzoTipo(t){ const viejo=L; if(viejo){ E.capas[viejo.tipo]={ c:await new Promise(r=>viejo.capa.toBlob(r,'image/png')), p:await new Promise(r=>viejo.pres.toBlob(r,'image/png')) }; } L=null; E.tipo=t; panel(); await iniciarLienzo(t); programarGuardado(); }
+$('#bCita').onclick=async()=>{ const s=$('#citaTxt').innerText.trim(); try{ await navigator.clipboard.writeText(s); toast(t('t_citaCopiada')); }catch(e){ const r=document.createRange(); r.selectNodeContents($('#citaTxt')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
 let _cambiando=false;
 document.querySelectorAll('.idioma button').forEach(bt=>bt.onclick=async()=>{ if(bt.dataset.lang===LANG || _cambiando) return; _cambiando=true; LANG=bt.dataset.lang;
   try{ localStorage.setItem('esqueletor_idioma', LANG); }catch(e){}
