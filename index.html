@@ -79,8 +79,8 @@ table.cmd input{width:34px}
   body>*:not(#imprimir){display:none!important}
   #imprimir{display:block}
   /* cada hoja cabe completa en una página carta (215.9 × 279.4 mm menos márgenes) */
-  #imprimir img{display:block;width:auto;height:auto;max-width:199mm;max-height:261mm;margin:0 auto;page-break-after:always;break-after:page}
-  #imprimir img:last-child{page-break-after:auto;break-after:auto}
+  #imprimir img,#imprimir svg{display:block;width:auto;height:auto;max-width:199mm;max-height:261mm;margin:0 auto;page-break-after:always;break-after:page}
+  #imprimir img:last-child,#imprimir svg:last-child{page-break-after:auto;break-after:auto}
 }
 </style>
 <!-- contador de visitas anónimo (GoatCounter: sin cookies, no recibe ningún dato de las cédulas) -->
@@ -135,7 +135,7 @@ table.cmd input{width:34px}
   </div>
   <p class="ayuda" data-t="notaBorrador">Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.</p>
   <div class="creditos" data-th="creditos">
-    <b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.
+    <b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; perinatal modificado por A. M. Tillier y H. Duday); subadulto propuesto por P. Moinat y adaptado por G. Pereira; las tres vectorizadas por G. Pereira; huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent, informatizada por M. Coutureau.
   </div>
   <div class="cita"><b data-t="citaTit">Cómo citar</b>
     <p id="citaTxt">Lacoste Jeanson, A. (2026). <i>Esqueletor: cédulas digitales de conservación del esqueleto / fiches numériques de conservation du squelette</i> (<span data-t="citaVer">Versión 1.0</span>) [<span data-t="citaTipo">Aplicación web</span>]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24597222" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24597222</a></p>
@@ -149,11 +149,11 @@ table.cmd input{width:34px}
 const MAPA={"adulto":{"r":0,"dientes":{"11":[541,288],"12":[521,288],"13":[500,289],"14":[477,288],"15":[451,288],"16":[421,288],"17":[388,288],"18":[355,288],"21":[560,288],"22":[580,288],"23":[601,289],"24":[624,288],"25":[650,288],"26":[680,288],"27":[713,288],"28":[745,288],"31":[560,317],"32":[580,317],"33":[601,315],"34":[624,317],"35":[650,317],"36":[680,317],"37":[713,317],"38":[745,317],"41":[541,317],"42":[521,317],"43":[500,315],"44":[477,317],"45":[451,317],"46":[421,317],"47":[388,317],"48":[355,317]}},"infante":{"r":0,"dientes":{"11":[717,286],"12":[701,286],"13":[683,287],"14":[664,286],"15":[642,286],"16":[617,286],"17":[590,286],"18":[563,286],"21":[733,286],"22":[749,286],"23":[766,287],"24":[786,286],"25":[808,286],"26":[832,286],"27":[860,286],"28":[887,286],"31":[733,309],"32":[749,309],"33":[766,308],"34":[786,309],"35":[808,309],"36":[832,309],"37":[860,309],"38":[887,309],"41":[717,309],"42":[701,309],"43":[683,308],"44":[664,309],"45":[642,309],"46":[617,309],"47":[590,309],"48":[563,309],"51":[717,341],"52":[701,341],"53":[683,342],"54":[664,341],"55":[645,341],"61":[733,341],"62":[749,341],"63":[766,342],"64":[786,341],"65":[805,341],"71":[733,363],"72":[749,363],"73":[766,362],"74":[786,363],"75":[805,363],"81":[717,363],"82":[701,363],"83":[683,362],"84":[664,363],"85":[645,363]}},"perinatal":{"r":0,"dientes":{"55":[847,1246],"54":[890,1246],"53":[933,1249],"52":[972,1246],"51":[1008,1246],"61":[1044,1246],"62":[1079,1246],"63":[1119,1249],"64":[1162,1246],"65":[1205,1246],"85":[847,1295],"84":[890,1295],"83":[933,1294],"82":[972,1295],"81":[1008,1295],"71":[1044,1295],"72":[1079,1295],"73":[1119,1294],"74":[1162,1295],"75":[1205,1295]},"conteos":{"cervicales arcos der":[968,2500],"cervicales cuerpos":[1069,2500],"cervicales arcos izq":[1170,2500],"torácicas arcos der":[968,2542],"torácicas cuerpos":[1069,2541],"torácicas arcos izq":[1170,2541],"lumbares arcos der":[968,2583],"lumbares cuerpos":[1069,2583],"lumbares arcos izq":[1170,2583],"sacro alas der":[870,2714],"sacro arcos der":[950,2714],"sacro cuerpos":[1040,2714],"sacro arcos izq":[1131,2714],"sacro alas izq":[1212,2714],"costillas der":[1026,2815],"costillas izq":[1105,2815]}}};
 // cuenta una acción (descarga, impresión) sin enviar nada de la cédula: sólo el tipo y el idioma
 const contar=a=>{ try{ window.goatcounter?.count?.({path:`${a}-${L?.tipo||''}-${LANG}`, title:a, event:true}); }catch(e){} };
-const VERSION='8'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
+const VERSION='9'; // súbelo cuando cambie una plantilla, para que los navegadores no usen la vieja
 // fichas vacías: mismo nombre que en el menú de la app
 const PLANTILLA={es:{adulto:'esqueleto_persona_adulta',infante:'esqueleto_persona_subadulta',perinatal:'esqueleto_persona_perinatal',mezclado:'huesos_sin_individualizacion'},
   fr:{adulto:'squelette_personne_adulte',infante:'squelette_personne_immature',perinatal:'squelette_personne_perinatale',mezclado:'ossements_non_individualises'}};
-const archivo=(k,l=LANG)=>`${PLANTILLA[l][k]}.png?v=${VERSION}`;
+const archivo=(k,l=LANG,ext='png')=>`${PLANTILLA[l][k]}.${ext}?v=${VERSION}`; // la .svg es la misma plantilla en vectores (para imprimir / PDF)
 // créditos al pie de cada cédula: [x centro, y de la 1.ª línea, tamaño de letra] (px de la plantilla) y texto del dibujo
 // créditos en vertical, del lado derecho: [x de la 1.ª línea, y del centro, tamaño de letra] por hoja (px de la plantilla)
 const CREDITO={adulto:[[1236,824,13]],infante:[[1236,825,13]],perinatal:[[2070,1462,21]],mezclado:[[1186,1150,12],[1186,2870,12]]};
@@ -179,15 +179,15 @@ const TXT={
   bPNG:'⬇ Descargar imagen (PNG)', bPDF:'🖨 Imprimir / guardar como PDF', bNueva:'Nueva cédula',
   notaBorrador:'Todo se queda en este navegador: lo que llenes se guarda solo como borrador en este dispositivo (no se envía a ningún servidor). Descarga la imagen al terminar; «Nueva cédula» borra el borrador.',
   citaTit:'Cómo citar', citaVer:'Versión 1.0', citaTipo:'Aplicación web', citaCopiar:'Copiar la cita', t_citaCopiada:'Cita copiada.',
-  creditos:'<b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto, subadulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; subadulto modificado por P. Courtaud, H. Duday y M. Guillon; perinatal modificado por A. M. Tillier y H. Duday); huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent.',
+  creditos:'<b>Esqueletor</b> — digitalización y programación: Alizé Lacoste Jeanson. Dibujos de las cédulas: esqueleto adulto y perinatal, a partir de T. S. Constandse-Westermann y C. Meiklejohn (adulto modificado por M. Guillon, P. Sellier y P. Courtaud; perinatal modificado por A. M. Tillier y H. Duday); subadulto propuesto por P. Moinat y adaptado por G. Pereira; las tres vectorizadas por G. Pereira; huesos sin individualización: ficha elaborada por P. Courtaud, a partir de D. Bonnissent, informatizada por M. Coutureau.',
   // sobre la cédula
   tit_adulto:'ESQUELETO DE PERSONA ADULTA', tit_infante:'ESQUELETO DE PERSONA SUBADULTA', tit_perinatal:'ESQUELETO DE PERSONA PERINATAL', tit_mezclado:'HUESOS SIN INDIVIDUALIZACIÓN',
   k_proyecto:'Proyecto / operación', k_temporada:'Temporada / fecha', k_sector:'Sector / estructura', k_contexto:'Contexto', k_clave:'Clave individual',
   ley:'Leyenda', leyH:'Huesos:', leyD:'Dientes:',
-  aut_adulto:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud.',
-  aut_infante:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por P. Courtaud, H. Duday y M. Guillon.',
-  aut_perinatal:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por A. M. Tillier y H. Duday.',
-  aut_mezclado:'Ficha elaborada por P. Courtaud, a partir de D. Bonnissent.',
+  aut_adulto:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por M. Guillon, P. Sellier y P. Courtaud; cédula vectorizada por G. Pereira.',
+  aut_infante:'Cédula propuesta por P. Moinat, vectorizada y adaptada por G. Pereira.',
+  aut_perinatal:'Dibujo a partir de T. S. Constandse-Westermann y C. Meiklejohn, modificado por A. M. Tillier y H. Duday; cédula vectorizada por G. Pereira.',
+  aut_mezclado:'Ficha elaborada por P. Courtaud, a partir de D. Bonnissent; informatizada por M. Coutureau.',
   credito:'Digitalización: Alizé Lacoste Jeanson (Esqueletor)',
   arch:'cedula', arch_adulto:'adulto', arch_infante:'subadulto', arch_perinatal:'perinatal', arch_mezclado:'sin_individualizacion',
   // panel de dientes
@@ -222,14 +222,14 @@ const TXT={
   bPNG:'⬇ Télécharger l’image (PNG)', bPDF:'🖨 Imprimer / enregistrer en PDF', bNueva:'Nouvelle fiche',
   notaBorrador:'Tout reste dans ce navigateur : ce que vous remplissez est enregistré uniquement comme brouillon sur cet appareil (rien n’est envoyé à un serveur). Téléchargez l’image à la fin ; « Nouvelle fiche » efface le brouillon.',
   citaTit:'Comment citer', citaVer:'Version 1.0', citaTipo:'Application web', citaCopiar:'Copier la citation', t_citaCopiada:'Citation copiée.',
-  creditos:'<b>Esqueletor</b> — numérisation et programmation : Alizé Lacoste Jeanson. Dessins des fiches : squelettes adulte, immature et périnatal, d’après T. S. Constandse-Westermann et C. Meiklejohn (adulte modifié par M. Guillon, P. Sellier et P. Courtaud ; immature modifié par P. Courtaud, H. Duday et M. Guillon ; périnatal modifié par A. M. Tillier et H. Duday) ; ossements non individualisés : fiche élaborée par P. Courtaud, d’après D. Bonnissent.',
+  creditos:'<b>Esqueletor</b> — numérisation et programmation : Alizé Lacoste Jeanson. Dessins des fiches : squelettes adulte et périnatal, d’après T. S. Constandse-Westermann et C. Meiklejohn (adulte modifié par M. Guillon, P. Sellier et P. Courtaud ; périnatal modifié par A. M. Tillier et H. Duday) ; immature proposé par P. Moinat et adapté par G. Pereira ; les trois vectorisées par G. Pereira ; ossements non individualisés : fiche élaborée par P. Courtaud, d’après D. Bonnissent, informatisée par M. Coutureau.',
   tit_adulto:'SQUELETTE DE PERSONNE ADULTE', tit_infante:'SQUELETTE DE PERSONNE IMMATURE', tit_perinatal:'SQUELETTE DE PERSONNE PÉRINATALE', tit_mezclado:'OSSEMENTS NON INDIVIDUALISÉS',
   k_proyecto:'Projet / opération', k_temporada:'Campagne / date', k_sector:'Secteur / structure', k_contexto:'Contexte', k_clave:'Identifiant individuel',
   ley:'Légende', leyH:'Os :', leyD:'Dents :',
-  aut_adulto:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par M. Guillon, P. Sellier et P. Courtaud.',
-  aut_infante:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par P. Courtaud, H. Duday et M. Guillon.',
-  aut_perinatal:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par A. M. Tillier et H. Duday.',
-  aut_mezclado:'Fiche élaborée par P. Courtaud, d’après D. Bonnissent.',
+  aut_adulto:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par M. Guillon, P. Sellier et P. Courtaud ; fiche vectorisée par G. Pereira.',
+  aut_infante:'Fiche proposée par P. Moinat, vectorisée et adaptée par G. Pereira.',
+  aut_perinatal:'Dessin d’après T. S. Constandse-Westermann et C. Meiklejohn, modifié par A. M. Tillier et H. Duday ; fiche vectorisée par G. Pereira.',
+  aut_mezclado:'Fiche élaborée par P. Courtaud, d’après D. Bonnissent ; informatisée par M. Coutureau.',
   credito:'Numérisation : Alizé Lacoste Jeanson (Esqueletor)',
   arch:'fiche', arch_adulto:'adulte', arch_infante:'immature', arch_perinatal:'perinatal', arch_mezclado:'non_individualises',
   dientes:'Dents', ayudaDientes:'Choisissez l’état puis cliquez sur chaque dent : la case de la fiche se remplit avec le code de la légende. I, C, P, M = permanentes ; i, c, m = déciduales ; chiffre en haut (I¹) = supérieure, en bas (I₁) = inférieure.',
@@ -400,9 +400,9 @@ async function iniciarLienzo(tipo){
   const l0=L; if(l0){ E.capas[l0.tipo]={ c:await new Promise(r=>l0.capa.toBlob(r,'image/png')), p:await new Promise(r=>l0.pres.toBlob(r,'image/png')) }; }
   const base=$('#cBase'), capa=$('#cCapa');
   $('#lienzo').querySelectorAll('.errPlantilla').forEach(e=>e.remove());
-  let img; try{ img=await cargarImagen(archivo(tipo)); }
+  let img, plantLang=LANG; try{ img=await cargarImagen(archivo(tipo)); }
   catch(e){ // si falta la plantilla en francés, se usa la de español
-    try{ img=await cargarImagen(archivo(tipo,'es')); }
+    try{ img=await cargarImagen(archivo(tipo,'es')); plantLang='es'; }
     catch(e2){ $('#lienzo').insertAdjacentHTML('afterbegin',`<p class="errPlantilla" style="padding:20px">${esc(t('t_plantilla'))} ${esc(archivo(tipo))}.</p>`); return; } }
   const W=img.naturalWidth, H=img.naturalHeight;
   base.width=capa.width=W; base.height=capa.height=H;
@@ -416,7 +416,7 @@ async function iniciarLienzo(tipo){
   if(prev && prev.c){ try{ ctx.drawImage(await cargarImagen(prev.c),0,0); }catch(e){} }
   if(prev && prev.p){ try{ pctx.drawImage(await cargarImagen(prev.p),0,0); }catch(e){} }
   const pila=[];
-  L={tipo, W, H, img, bctx, ctx, capa, pres, pctx};
+  L={tipo, W, H, img, bctx, ctx, capa, pres, pctx, plantLang};
   redibujarBase();
   const LIMITE=W*H*0.06, paredesR={0:pared};
   function paredR(r){
@@ -529,7 +529,19 @@ async function iniciarLienzo(tipo){
   capa.onpointerup=capa.onpointercancel=()=>{ if(dib){ dib=false; if(!$('#hContorno').checked){ pintarDientes(); pintarConteos(); } programarGuardado(); } };
   $('#hDeshacer').onclick=()=>{ const s=pila.pop(); if(s){ ctx.putImageData(s.c,0,0); pctx.putImageData(s.p,0,0); programarGuardado(); } else toast(t('t_nadaDeshacer')); };
   $('#hLimpiar').onclick=()=>{ if(!confirm(t('q_limpiar'))) return; guardarPaso(); ctx.clearRect(0,0,W,H); pctx.clearRect(0,0,W,H); pintarDientes(); pintarConteos(); programarGuardado(); };
-  Object.assign(L,{pintarDientes, pintarConteos});
+  // impresión vectorial: el coloreado sin los textos de las casillas, y esos textos aparte
+  function marcasTexto(){ const out=[];
+    for(const fdi of Object.keys(M.dientes||{})){ const rs=regionesDiente(fdi); if(!rs||!rs.length) continue; const marca=E.dientes[fdi]?ABR[E.dientes[fdi]]:''; if(!marca||marca==='■'||marca==='▨') continue;
+      const bx=Math.min(...rs.map(r=>r.bx)), by=Math.min(...rs.map(r=>r.by)), bx2=Math.max(...rs.map(r=>r.bx+r.bw)), by2=Math.max(...rs.map(r=>r.by+r.bh));
+      out.push({rs, s:marca, x:(bx+bx2)/2, y:(by+by2)/2+1, tam:Math.round((by2-by)*0.72)}); }
+    for(const [k,[x,y]] of Object.entries(M.conteos||{})){ const Rg=region(x,y), v=E.conteos[k]; if(!Rg||v==null||v==='') continue;
+      out.push({rs:[Rg], s:String(v), x:Rg.bx+Rg.bw/2, y:Rg.by+Rg.bh/2+1, tam:Math.round(Rg.bh*0.75)}); }
+    return out; }
+  function capaSinTexto(){ const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.drawImage(capa,0,0);
+    g.globalCompositeOperation='destination-out'; for(const m of marcasTexto()) for(const Rg of m.rs) g.drawImage(Rg.mask,Rg.bx,Rg.by); return c; }
+  function textosCasillas(g){ g.save(); g.fillStyle='#000'; g.textAlign='center'; g.textBaseline='middle';
+    for(const m of marcasTexto()){ g.font=`bold ${m.tam}px sans-serif`; g.fillText(m.s, m.x, m.y); } g.restore(); }
+  Object.assign(L,{pintarDientes, pintarConteos, capaSinTexto, textosCasillas});
   pintarDientes(); pintarConteos();
 }
 
@@ -575,6 +587,47 @@ function panel(){
     if(v==='') delete E.conteos[i.dataset.conteo]; else E.conteos[i.dataset.conteo]=v; L?.pintarConteos(); programarGuardado(); });
 }
 
+/* ---------- impresión vectorial: un «contexto 2D» que, en vez de pintar píxeles, escribe SVG ----------
+   (lo usan dibujarEncabezado y los textos de las casillas: así el PDF lleva el texto en vectores) */
+class CtxSVG{
+  constructor(){ this.o=[]; this.m=[1,0,0,1,0,0]; this.pila=[]; this.recorte=null; this.d='';
+    Object.assign(this,{fillStyle:'#000', strokeStyle:'#000', lineWidth:1, lineCap:'butt', lineJoin:'miter', font:'10px sans-serif', textAlign:'start', textBaseline:'alphabetic', globalCompositeOperation:'source-over'});
+    this._med=document.createElement('canvas').getContext('2d'); }
+  static n=0;
+  save(){ this.pila.push({m:this.m.slice(), recorte:this.recorte, fillStyle:this.fillStyle, strokeStyle:this.strokeStyle, lineWidth:this.lineWidth, lineCap:this.lineCap, lineJoin:this.lineJoin, font:this.font, textAlign:this.textAlign, textBaseline:this.textBaseline}); }
+  restore(){ const e=this.pila.pop(); if(e) Object.assign(this,e); }
+  translate(x,y){ const m=this.m; m[4]+=m[0]*x+m[2]*y; m[5]+=m[1]*x+m[3]*y; }
+  rotate(a){ const [a0,b0,c0,d0]=this.m, c=Math.cos(a), s=Math.sin(a); this.m.splice(0,4, a0*c+c0*s, b0*c+d0*s, c0*c-a0*s, d0*c-b0*s); }
+  measureText(s){ this._med.font=this.font; return this._med.measureText(s); }
+  _p(x,y){ const m=this.m; return `${+(m[0]*x+m[2]*y+m[4]).toFixed(2)} ${+(m[1]*x+m[3]*y+m[5]).toFixed(2)}`; }
+  beginPath(){ this.d=''; } closePath(){ this.d+='Z'; }
+  moveTo(x,y){ this.d+='M'+this._p(x,y); } lineTo(x,y){ this.d+='L'+this._p(x,y); }
+  rect(x,y,w,h){ this.d+='M'+this._p(x,y)+'L'+this._p(x+w,y)+'L'+this._p(x+w,y+h)+'L'+this._p(x,y+h)+'Z'; }
+  _sacar(el){ this.o.push(this.recorte?`<g clip-path="url(#${this.recorte})">${el}</g>`:el); }
+  _col(c){ return typeof c==='string'?c:'#000'; }
+  stroke(){ if(!this.d) return; const k=Math.hypot(this.m[0],this.m[1]);
+    this._sacar(`<path d="${this.d}" fill="none" stroke="${this._col(this.strokeStyle)}" stroke-width="${+(this.lineWidth*k).toFixed(2)}" stroke-linecap="${this.lineCap}" stroke-linejoin="${this.lineJoin}"/>`); }
+  fill(){ if(this.d) this._sacar(`<path d="${this.d}" fill="${this._col(this.fillStyle)}"/>`); }
+  fillRect(x,y,w,h){ const d=this.d; this.d=''; this.rect(x,y,w,h); this.fill(); this.d=d; }
+  strokeRect(x,y,w,h){ const d=this.d; this.d=''; this.rect(x,y,w,h); this.stroke(); this.d=d; }
+  clearRect(){} drawImage(){}
+  clip(){ const id='rc'+(++CtxSVG.n); this.o.push(`<clipPath id="${id}"><path d="${this.d}"/></clipPath>`); this.recorte=id; }
+  fillText(s,x,y){ const anc={center:'middle',right:'end',end:'end'}[this.textAlign]||'start', bl={middle:'central',top:'text-before-edge',hanging:'hanging',bottom:'text-after-edge'}[this.textBaseline];
+    this._sacar(`<text x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" transform="matrix(${this.m.map(v=>+v.toFixed(5)).join(' ')})" style="font:${esc(this.font)}" fill="${this._col(this.fillStyle)}" text-anchor="${anc}"${bl?` dominant-baseline="${bl}"`:''} xml:space="preserve">${esc(s)}</text>`); }
+}
+// hojas de la cédula en SVG: blanco, coloreado (imagen), dibujo vectorial encima, y textos en vectores
+async function hojasVectoriales(){
+  const {W,H,tipo}=L; let vec;
+  try{ const r=await fetch(archivo(tipo, L.plantLang, 'svg')); if(!r.ok) return null; vec=await r.text(); }catch(e){ return null; }
+  const dibujo=vec.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+  const g=new CtxSVG(); dibujarEncabezado(g, tipo, W, H); L.textosCasillas(g);
+  const color=L.capaSinTexto().toDataURL('image/png'); await cargarImagen(color);
+  const cuerpo=`<rect width="${W}" height="${H}" fill="#fff"/><image href="${color}" x="0" y="0" width="${W}" height="${H}"/>${dibujo}${g.o.join('')}`;
+  const paginas = tipo==='mezclado' ? [[0,CM_P2],[CM_P2,H-CM_P2]] : [[0,H]];
+  return paginas.map(([y,h])=>{ const ancho=Math.min(199, 261*W/h); // cabe en una hoja carta
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y} ${W} ${h}" style="width:${ancho.toFixed(1)}mm;height:${(ancho*h/W).toFixed(1)}mm">${cuerpo}</svg>`; });
+}
+
 /* ---------- descargar / imprimir ---------- */
 function imagenFinal(){
   const {W,H}=L; const c=document.createElement('canvas'); c.width=W; c.height=H; const cx=c.getContext('2d');
@@ -585,9 +638,12 @@ function imagenFinal(){
 const limpio=s=>String(s||'').trim().replace(/[\\/:*?"<>|\s]+/g,'_').replace(/^_+|_+$/g,'');
 function nombreSalida(){ const c=E.campos; return [t('arch'), t('arch_'+E.tipo), ...[c.proyecto,c.temporada,c.sector,c.contexto,c.clave].map(limpio).filter(Boolean)].join('_').slice(0,150); }
 $('#bPNG').onclick=()=>{ if(!L) return; imagenFinal().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nombreSalida()+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); toast(t('t_descargada')); contar('png'); },'image/png'); };
-$('#bPDF').onclick=()=>{ if(!L) return; const c=imagenFinal(), out=$('#imprimir'); out.innerHTML='';
+$('#bPDF').onclick=async()=>{ if(!L) return; const out=$('#imprimir'); out.innerHTML='';
+  const hojas=await hojasVectoriales().catch(()=>null);
+  if(hojas) out.innerHTML=hojas.join('');
+  else { const c=imagenFinal(); // sin la plantilla vectorial: la imagen, como antes
   const paginas = L.tipo==='mezclado' ? [[0,CM_P2],[CM_P2,L.H-CM_P2]] : [[0,L.H]];
-  for(const [y,h] of paginas){ const p=document.createElement('canvas'); p.width=L.W; p.height=h; p.getContext('2d').drawImage(c,0,y,L.W,h,0,0,L.W,h); const i=new Image(); i.src=p.toDataURL('image/png'); i.style.width=Math.min(199, 261*L.W/h).toFixed(1)+'mm'; out.appendChild(i); } // cabe en una hoja carta
+  for(const [y,h] of paginas){ const p=document.createElement('canvas'); p.width=L.W; p.height=h; p.getContext('2d').drawImage(c,0,y,L.W,h,0,0,L.W,h); const i=new Image(); i.src=p.toDataURL('image/png'); i.style.width=Math.min(199, 261*L.W/h).toFixed(1)+'mm'; out.appendChild(i); } } // cabe en una hoja carta
   const titulo=document.title; document.title=nombreSalida(); contar('imprimir'); setTimeout(()=>{ window.print(); document.title=titulo; }, 300); };
 $('#bNueva').onclick=async()=>{ if(!confirm(t('q_nueva'))) return;
   Object.assign(E,{campos:{}, dientes:{}, conteos:{}, cm:{}, capas:{}}); L=null; await DB.del('borrador');
